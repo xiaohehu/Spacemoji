@@ -31,14 +31,26 @@ Spacemoji brings Arc / Dia-style **Spaces** to Chrome. Click an emoji in the sid
 
 ## Install
 
-Spacemoji is not on the Chrome Web Store yet. To load it from source:
+Spacemoji is not on the Chrome Web Store yet. Requires Chrome 116+.
+
+### From a GitHub Release (recommended)
+
+1. Download **`spacemoji-<version>.zip`** from the [latest release](https://github.com/xiaohehu/Spacemoji/releases/latest). Not "Source code".
+2. Unzip it and keep the folder somewhere permanent (e.g. Documents). Chrome loads the extension from this folder, so don't delete or move it.
+3. Open `chrome://extensions` and turn on **Developer mode** (top right).
+4. Click **Load unpacked** and select the unzipped folder (the one that directly contains `manifest.json`).
+5. Pin Spacemoji from the puzzle-piece menu, then press <kbd>Alt</kbd>+<kbd>S</kbd> (<kbd>⌥</kbd>+<kbd>S</kbd> on Mac) or click the planet icon to open the side panel.
+
+**Updating:** download the new zip, replace the folder's contents, then click ↻ on the Spacemoji card in `chrome://extensions`. Your Spaces and pins live in bookmarks, so nothing is lost.
+
+**Troubleshooting**
+- *"Manifest file is missing or unreadable"*: you picked the wrong folder level; choose the one that contains `manifest.json`.
+- *"Disable developer mode extensions" on startup*: expected for manually loaded extensions; dismiss it (don't click Disable).
+
+### From source
 
 1. Clone this repo.
-2. Open `chrome://extensions` and turn on **Developer mode**.
-3. Click **Load unpacked** and pick the repo folder.
-4. Press <kbd>Alt</kbd>+<kbd>S</kbd> (or click the toolbar icon) to open the side panel.
-
-Requires a recent Chrome with the Side Panel API (Chrome 116+).
+2. In `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the repo folder.
 
 ## Usage
 

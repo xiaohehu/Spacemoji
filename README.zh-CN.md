@@ -31,14 +31,26 @@ Spacemoji 把 Arc / Dia 的 **Space** 带到 Chrome。在侧边栏点一下 emoj
 
 ## 安装
 
-还没上架 Chrome 商店，暂时从源码加载：
+还没上架 Chrome 商店。需要 Chrome 116 及以上。
+
+### 从 GitHub Release 安装（推荐）
+
+1. 在 [最新 Release](https://github.com/xiaohehu/Spacemoji/releases/latest) 下载 **`spacemoji-<版本号>.zip`**，不要下载 "Source code"。
+2. 解压，把文件夹放到固定位置（比如「文稿」）。Chrome 直接从这个文件夹加载插件，之后不要删除或移动它。
+3. 打开 `chrome://extensions`，开启右上角的 **开发者模式**。
+4. 点 **加载已解压的扩展程序**，选择解压出来的文件夹（里面直接有 `manifest.json` 的那一层）。
+5. 在工具栏拼图图标里把 Spacemoji 固定出来，按 <kbd>Alt</kbd>+<kbd>S</kbd>（Mac 上是 <kbd>⌥</kbd>+<kbd>S</kbd>）或点星球图标打开侧边栏。
+
+**更新：** 下载新版 zip，覆盖原文件夹的内容，然后在 `chrome://extensions` 的 Spacemoji 卡片上点刷新 ↻。Space 和固定网页都存在书签里，不会丢失。
+
+**常见问题**
+- 提示「清单文件缺失或不可读取」：文件夹层级选错了，要选直接包含 `manifest.json` 的那一层。
+- 启动时提示「停用开发者模式扩展程序」：手动加载的插件都会这样，点关闭即可，不要点「停用」。
+
+### 从源码安装
 
 1. clone 这个仓库。
-2. 打开 `chrome://extensions`，开启右上角的 **开发者模式**。
-3. 点 **加载已解压的扩展程序**，选择仓库目录。
-4. 按 <kbd>Alt</kbd>+<kbd>S</kbd>（或点工具栏图标）打开侧边栏。
-
-需要支持 Side Panel API 的 Chrome（116 及以上）。
+2. 在 `chrome://extensions` 开启 **开发者模式**，点 **加载已解压的扩展程序**，选择仓库目录。
 
 ## 使用
 
