@@ -1,0 +1,242 @@
+{
+  "extName": {
+    "message": "Spaces"
+  },
+  "extDescription": {
+    "message": "Spaces im Arc-Stil für Chrome: Tab-Gruppen + Lesezeichen, die mit deinem Handy synchronisiert werden."
+  },
+  "toggleSidePanel": {
+    "message": "Spaces-Seitenleiste ein-/ausblenden"
+  },
+  "defaultSpace": {
+    "message": "Standard"
+  },
+  "emptyHeader": {
+    "message": "Klicke auf ＋, um einen Space zu erstellen"
+  },
+  "renameHint": {
+    "message": "Doppelklicken zum Umbenennen"
+  },
+  "pins": {
+    "message": "Angeheftet"
+  },
+  "openTabs": {
+    "message": "Offene Tabs"
+  },
+  "dragToPin": {
+    "message": "Tabs hierher ziehen, um sie anzuheften"
+  },
+  "dragToFavorite": {
+    "message": "Tab hierher ziehen, um ihn in jedem Space zu haben"
+  },
+  "pinCurrent": {
+    "message": "＋ Aktuellen Tab anheften"
+  },
+  "newSpace": {
+    "message": "Neuer Space"
+  },
+  "deleteSpace": {
+    "message": "Space löschen"
+  },
+  "confirmDelete": {
+    "message": "Zum Löschen erneut klicken"
+  },
+  "untitled": {
+    "message": "(ohne Titel)"
+  },
+  "close": {
+    "message": "Schließen"
+  },
+  "switchSpace1": {
+    "message": "Zu Space 1 wechseln"
+  },
+  "switchSpace2": {
+    "message": "Zu Space 2 wechseln"
+  },
+  "switchSpace3": {
+    "message": "Zu Space 3 wechseln"
+  },
+  "switchSpace4": {
+    "message": "Zu Space 4 wechseln"
+  },
+  "switchSpace5": {
+    "message": "Zu Space 5 wechseln"
+  },
+  "switchSpace6": {
+    "message": "Zu Space 6 wechseln"
+  },
+  "switchSpace7": {
+    "message": "Zu Space 7 wechseln"
+  },
+  "switchSpace8": {
+    "message": "Zu Space 8 wechseln"
+  },
+  "switchSpace9": {
+    "message": "Zu Space 9 wechseln"
+  },
+  "settings": {
+    "message": "Einstellungen"
+  },
+  "optionsTitle": {
+    "message": "Spaces-Einstellungen"
+  },
+  "shortcutsHeading": {
+    "message": "Tastenkürzel"
+  },
+  "shortcutNotSet": {
+    "message": "Nicht festgelegt"
+  },
+  "changeShortcuts": {
+    "message": "Tastenkürzel ändern"
+  },
+  "panelShortcutNote": {
+    "message": "In der Seitenleiste: $KEYS$ wechselt zum n-ten Space.",
+    "placeholders": {
+      "keys": {
+        "content": "$1",
+        "example": "Alt+1–9"
+      }
+    }
+  },
+  "autoSwitchHeading": {
+    "message": "Automatischer Wechsel"
+  },
+  "autoSwitchLabel": {
+    "message": "Gespeicherte Websites automatisch in ihren Space verschieben"
+  },
+  "autoSwitchHint": {
+    "message": "Wenn ein Tab eine in einem Space gespeicherte Website öffnet (angeheftet oder unten als zusätzliche Domain), wird er in diesen Space verschoben. Andere Websites werden nie verschoben. Standardmäßig aus."
+  },
+  "spacesHeading": {
+    "message": "Spaces"
+  },
+  "spacesHint": {
+    "message": "Jeder Space besitzt die Websites seiner angehefteten Tabs und zusätzliche Domains. Eine Domain umfasst auch ihre Subdomains. Rote Domains gehören zu mehreren Spaces und lösen keinen automatischen Wechsel aus."
+  },
+  "fromPins": {
+    "message": "Aus angehefteten Tabs"
+  },
+  "extraDomains": {
+    "message": "Zusätzliche Domains"
+  },
+  "noPinDomains": {
+    "message": "Noch keine angehefteten Websites"
+  },
+  "noExtraDomains": {
+    "message": "Keine"
+  },
+  "domainPlaceholder": {
+    "message": "z. B. amazon.de"
+  },
+  "addDomain": {
+    "message": "Hinzufügen"
+  },
+  "remove": {
+    "message": "Entfernen"
+  },
+  "conflictWith": {
+    "message": "Auch in $SPACES$ — kein automatischer Wechsel",
+    "placeholders": {
+      "spaces": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSpaces": {
+    "message": "Noch keine Spaces. Erstelle einen in der Seitenleiste."
+  },
+  "importHeading": {
+    "message": "Aus Lesezeichen hinzufügen"
+  },
+  "importHint": {
+    "message": "Markiere Lesezeichen, um sie als angeheftete Tabs in einen Space zu kopieren. Deine Original-Lesezeichen bleiben, wo sie sind."
+  },
+  "importTarget": {
+    "message": "Hinzufügen zu"
+  },
+  "addAsPins": {
+    "message": "Als angeheftet hinzufügen"
+  },
+  "importEmpty": {
+    "message": "Keine weiteren Lesezeichen gefunden."
+  },
+  "importAdded": {
+    "message": "$COUNT$ angeheftete(r) Tab(s) hinzugefügt.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "importFailed": {
+    "message": "Import nach $COUNT$ angehefteten Tab(s) fehlgeschlagen.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "focusMode": {
+    "message": "Fokusmodus"
+  },
+  "focusOn": {
+    "message": "Fokus"
+  },
+  "notInSpace": {
+    "message": "gehört nicht zu den Websites dieses Space"
+  },
+  "focusBack": {
+    "message": "Zurück"
+  },
+  "focusOnce": {
+    "message": "Nur dieses Mal"
+  },
+  "focusAllow": {
+    "message": "Zur Positivliste hinzufügen"
+  },
+  "allowlist": {
+    "message": "Positivliste"
+  },
+  "focusHint": {
+    "message": "Websites außerhalb dieses Space fragen vor dem Öffnen nach."
+  },
+  "focusPageTitle": {
+    "message": "Fokusmodus"
+  },
+  "newFolder": {
+    "message": "Neuer Ordner"
+  },
+  "folderDefault": {
+    "message": "Neuer Ordner"
+  },
+  "deleteFolder": {
+    "message": "Ordner löschen"
+  },
+  "color_grey": {
+    "message": "Grau"
+  },
+  "color_blue": {
+    "message": "Blau"
+  },
+  "color_red": {
+    "message": "Rot"
+  },
+  "color_yellow": {
+    "message": "Gelb"
+  },
+  "color_green": {
+    "message": "Grün"
+  },
+  "color_pink": {
+    "message": "Pink"
+  },
+  "color_purple": {
+    "message": "Lila"
+  },
+  "color_cyan": {
+    "message": "Cyan"
+  },
+  "color_orange": {
+    "message": "Orange"
+  }
+}

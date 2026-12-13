@@ -1,0 +1,242 @@
+{
+  "extName": {
+    "message": "Spaces"
+  },
+  "extDescription": {
+    "message": "Spaces al estilo Arc para Chrome: grupos de pestañas + marcadores que se sincronizan con tu móvil."
+  },
+  "toggleSidePanel": {
+    "message": "Mostrar/ocultar el panel de Spaces"
+  },
+  "defaultSpace": {
+    "message": "Predeterminado"
+  },
+  "emptyHeader": {
+    "message": "Haz clic en ＋ para crear un Space"
+  },
+  "renameHint": {
+    "message": "Doble clic para cambiar el nombre"
+  },
+  "pins": {
+    "message": "Fijados"
+  },
+  "openTabs": {
+    "message": "Pestañas abiertas"
+  },
+  "dragToPin": {
+    "message": "Arrastra pestañas aquí para fijarlas"
+  },
+  "dragToFavorite": {
+    "message": "Arrastra una pestaña aquí para tenerla en todos los Spaces"
+  },
+  "pinCurrent": {
+    "message": "＋ Fijar pestaña actual"
+  },
+  "newSpace": {
+    "message": "Nuevo Space"
+  },
+  "deleteSpace": {
+    "message": "Eliminar Space"
+  },
+  "confirmDelete": {
+    "message": "Haz clic de nuevo para eliminar"
+  },
+  "untitled": {
+    "message": "(sin título)"
+  },
+  "close": {
+    "message": "Cerrar"
+  },
+  "switchSpace1": {
+    "message": "Cambiar al Space 1"
+  },
+  "switchSpace2": {
+    "message": "Cambiar al Space 2"
+  },
+  "switchSpace3": {
+    "message": "Cambiar al Space 3"
+  },
+  "switchSpace4": {
+    "message": "Cambiar al Space 4"
+  },
+  "switchSpace5": {
+    "message": "Cambiar al Space 5"
+  },
+  "switchSpace6": {
+    "message": "Cambiar al Space 6"
+  },
+  "switchSpace7": {
+    "message": "Cambiar al Space 7"
+  },
+  "switchSpace8": {
+    "message": "Cambiar al Space 8"
+  },
+  "switchSpace9": {
+    "message": "Cambiar al Space 9"
+  },
+  "settings": {
+    "message": "Configuración"
+  },
+  "optionsTitle": {
+    "message": "Configuración de Spaces"
+  },
+  "shortcutsHeading": {
+    "message": "Atajos de teclado"
+  },
+  "shortcutNotSet": {
+    "message": "Sin asignar"
+  },
+  "changeShortcuts": {
+    "message": "Cambiar atajos"
+  },
+  "panelShortcutNote": {
+    "message": "En el panel lateral: $KEYS$ cambia al Space n.º n.",
+    "placeholders": {
+      "keys": {
+        "content": "$1",
+        "example": "Alt+1–9"
+      }
+    }
+  },
+  "autoSwitchHeading": {
+    "message": "Cambio automático"
+  },
+  "autoSwitchLabel": {
+    "message": "Mover automáticamente los sitios guardados a su Space"
+  },
+  "autoSwitchHint": {
+    "message": "Cuando una pestaña abre un sitio guardado en un Space (fijado o dominio adicional abajo), se mueve a ese Space. Los demás sitios nunca se mueven. Desactivado de forma predeterminada."
+  },
+  "spacesHeading": {
+    "message": "Spaces"
+  },
+  "spacesHint": {
+    "message": "Cada Space incluye los sitios de sus fijados y los dominios adicionales. Un dominio también cubre sus subdominios. Los dominios en rojo pertenecen a más de un Space y no cambian automáticamente."
+  },
+  "fromPins": {
+    "message": "De los fijados"
+  },
+  "extraDomains": {
+    "message": "Dominios adicionales"
+  },
+  "noPinDomains": {
+    "message": "Aún no hay sitios fijados"
+  },
+  "noExtraDomains": {
+    "message": "Ninguno"
+  },
+  "domainPlaceholder": {
+    "message": "p. ej. amazon.es"
+  },
+  "addDomain": {
+    "message": "Añadir"
+  },
+  "remove": {
+    "message": "Quitar"
+  },
+  "conflictWith": {
+    "message": "También en $SPACES$: no cambiará automáticamente",
+    "placeholders": {
+      "spaces": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSpaces": {
+    "message": "Aún no hay Spaces. Crea uno desde el panel lateral."
+  },
+  "importHeading": {
+    "message": "Añadir desde marcadores"
+  },
+  "importHint": {
+    "message": "Marca marcadores para copiarlos a un Space como fijados. Tus marcadores originales se quedan donde están."
+  },
+  "importTarget": {
+    "message": "Añadir a"
+  },
+  "addAsPins": {
+    "message": "Añadir como fijados"
+  },
+  "importEmpty": {
+    "message": "No se encontraron otros marcadores."
+  },
+  "importAdded": {
+    "message": "Se añadieron $COUNT$ fijado(s).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "importFailed": {
+    "message": "La importación falló tras $COUNT$ fijado(s).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "focusMode": {
+    "message": "Modo concentración"
+  },
+  "focusOn": {
+    "message": "Concentrado"
+  },
+  "notInSpace": {
+    "message": "no es uno de los sitios de este Space"
+  },
+  "focusBack": {
+    "message": "Volver"
+  },
+  "focusOnce": {
+    "message": "Solo esta vez"
+  },
+  "focusAllow": {
+    "message": "Añadir a la lista permitida"
+  },
+  "allowlist": {
+    "message": "Lista permitida"
+  },
+  "focusHint": {
+    "message": "Los sitios fuera de este Space preguntan antes de abrirse."
+  },
+  "focusPageTitle": {
+    "message": "Modo concentración"
+  },
+  "newFolder": {
+    "message": "Nueva carpeta"
+  },
+  "folderDefault": {
+    "message": "Nueva carpeta"
+  },
+  "deleteFolder": {
+    "message": "Eliminar carpeta"
+  },
+  "color_grey": {
+    "message": "Gris"
+  },
+  "color_blue": {
+    "message": "Azul"
+  },
+  "color_red": {
+    "message": "Rojo"
+  },
+  "color_yellow": {
+    "message": "Amarillo"
+  },
+  "color_green": {
+    "message": "Verde"
+  },
+  "color_pink": {
+    "message": "Rosa"
+  },
+  "color_purple": {
+    "message": "Morado"
+  },
+  "color_cyan": {
+    "message": "Cian"
+  },
+  "color_orange": {
+    "message": "Naranja"
+  }
+}

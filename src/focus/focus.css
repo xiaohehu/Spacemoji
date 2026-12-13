@@ -1,0 +1,13 @@
+:root { color-scheme: light dark; --bg:#fff; --fg:#1d1d1f; --muted:#86868b; --hover:#0000000d; --line:#0000001f; --accent:#0a84ff; }
+@media (prefers-color-scheme: dark) { :root { --bg:#202124; --fg:#e8eaed; --muted:#9aa0a6; --hover:#ffffff14; --line:#ffffff24; } }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: flex; align-items: center; justify-content: center; background: var(--bg); color: var(--fg); font: 14px/1.45 -apple-system, system-ui, sans-serif; padding: 16px; }
+.card { width: 100%; max-width: 420px; border: 1px solid var(--line); border-radius: 12px; padding: 28px 24px; text-align: center; }
+h1 { font-size: 20px; margin: 0 0 8px; }
+.note { color: var(--muted); margin: 0 0 20px; overflow-wrap: anywhere; }
+.actions { display: flex; flex-direction: column; gap: 8px; }
+.btn { font: inherit; color: var(--fg); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; cursor: pointer; }
+.btn:hover { background: var(--hover); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+[hidden] { display: none !important; }

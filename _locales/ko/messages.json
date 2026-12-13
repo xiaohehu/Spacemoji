@@ -1,0 +1,242 @@
+{
+  "extName": {
+    "message": "Spaces"
+  },
+  "extDescription": {
+    "message": "Chrome용 Arc 스타일 Spaces: 탭 그룹 + 휴대폰과 동기화되는 북마크."
+  },
+  "toggleSidePanel": {
+    "message": "Spaces 사이드 패널 열기/닫기"
+  },
+  "defaultSpace": {
+    "message": "기본"
+  },
+  "emptyHeader": {
+    "message": "＋를 눌러 Space 만들기"
+  },
+  "renameHint": {
+    "message": "두 번 클릭하여 이름 변경"
+  },
+  "pins": {
+    "message": "고정됨"
+  },
+  "openTabs": {
+    "message": "열린 탭"
+  },
+  "dragToPin": {
+    "message": "탭을 여기로 끌어 고정"
+  },
+  "dragToFavorite": {
+    "message": "탭을 여기로 끌면 모든 Space에서 사용할 수 있습니다"
+  },
+  "pinCurrent": {
+    "message": "＋ 현재 탭 고정"
+  },
+  "newSpace": {
+    "message": "새 Space"
+  },
+  "deleteSpace": {
+    "message": "Space 삭제"
+  },
+  "confirmDelete": {
+    "message": "한 번 더 누르면 삭제"
+  },
+  "untitled": {
+    "message": "(제목 없음)"
+  },
+  "close": {
+    "message": "닫기"
+  },
+  "switchSpace1": {
+    "message": "1번째 Space로 전환"
+  },
+  "switchSpace2": {
+    "message": "2번째 Space로 전환"
+  },
+  "switchSpace3": {
+    "message": "3번째 Space로 전환"
+  },
+  "switchSpace4": {
+    "message": "4번째 Space로 전환"
+  },
+  "switchSpace5": {
+    "message": "5번째 Space로 전환"
+  },
+  "switchSpace6": {
+    "message": "6번째 Space로 전환"
+  },
+  "switchSpace7": {
+    "message": "7번째 Space로 전환"
+  },
+  "switchSpace8": {
+    "message": "8번째 Space로 전환"
+  },
+  "switchSpace9": {
+    "message": "9번째 Space로 전환"
+  },
+  "settings": {
+    "message": "설정"
+  },
+  "optionsTitle": {
+    "message": "Spaces 설정"
+  },
+  "shortcutsHeading": {
+    "message": "키보드 단축키"
+  },
+  "shortcutNotSet": {
+    "message": "설정 안 됨"
+  },
+  "changeShortcuts": {
+    "message": "단축키 변경"
+  },
+  "panelShortcutNote": {
+    "message": "사이드 패널에서 $KEYS$를 누르면 n번째 Space로 전환됩니다.",
+    "placeholders": {
+      "keys": {
+        "content": "$1",
+        "example": "Alt+1–9"
+      }
+    }
+  },
+  "autoSwitchHeading": {
+    "message": "자동 전환"
+  },
+  "autoSwitchLabel": {
+    "message": "저장된 사이트를 해당 Space로 자동 이동"
+  },
+  "autoSwitchHint": {
+    "message": "탭에서 Space에 저장된 사이트(고정 항목 또는 아래의 추가 도메인)를 열면 해당 Space로 이동합니다. 다른 사이트는 이동하지 않습니다. 기본값은 꺼짐입니다."
+  },
+  "spacesHeading": {
+    "message": "Spaces"
+  },
+  "spacesHint": {
+    "message": "각 Space는 고정한 사이트와 추가 도메인을 가집니다. 도메인에는 하위 도메인도 포함됩니다. 빨간색 도메인은 여러 Space에 속해 있어 자동 전환되지 않습니다."
+  },
+  "fromPins": {
+    "message": "고정 항목에서"
+  },
+  "extraDomains": {
+    "message": "추가 도메인"
+  },
+  "noPinDomains": {
+    "message": "아직 고정한 사이트가 없습니다"
+  },
+  "noExtraDomains": {
+    "message": "없음"
+  },
+  "domainPlaceholder": {
+    "message": "예: naver.com"
+  },
+  "addDomain": {
+    "message": "추가"
+  },
+  "remove": {
+    "message": "삭제"
+  },
+  "conflictWith": {
+    "message": "$SPACES$에도 있음 — 자동 전환되지 않음",
+    "placeholders": {
+      "spaces": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSpaces": {
+    "message": "아직 Space가 없습니다. 사이드 패널에서 만들어 주세요."
+  },
+  "importHeading": {
+    "message": "북마크에서 추가"
+  },
+  "importHint": {
+    "message": "체크한 북마크를 Space에 고정 항목으로 복사합니다. 원래 북마크는 그대로 유지됩니다."
+  },
+  "importTarget": {
+    "message": "추가 위치"
+  },
+  "addAsPins": {
+    "message": "고정 항목으로 추가"
+  },
+  "importEmpty": {
+    "message": "다른 북마크가 없습니다."
+  },
+  "importAdded": {
+    "message": "고정 항목 $COUNT$개를 추가했습니다.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "importFailed": {
+    "message": "가져오기에 실패했습니다($COUNT$개 추가됨).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "focusMode": {
+    "message": "집중 모드"
+  },
+  "focusOn": {
+    "message": "집중 중"
+  },
+  "notInSpace": {
+    "message": "은(는) 이 Space의 사이트가 아닙니다"
+  },
+  "focusBack": {
+    "message": "돌아가기"
+  },
+  "focusOnce": {
+    "message": "이번만 열기"
+  },
+  "focusAllow": {
+    "message": "허용 목록에 추가"
+  },
+  "allowlist": {
+    "message": "허용 목록"
+  },
+  "focusHint": {
+    "message": "이 Space에 속하지 않은 사이트를 열기 전에 확인합니다."
+  },
+  "focusPageTitle": {
+    "message": "집중 모드"
+  },
+  "newFolder": {
+    "message": "새 폴더"
+  },
+  "folderDefault": {
+    "message": "새 폴더"
+  },
+  "deleteFolder": {
+    "message": "폴더 삭제"
+  },
+  "color_grey": {
+    "message": "회색"
+  },
+  "color_blue": {
+    "message": "파란색"
+  },
+  "color_red": {
+    "message": "빨간색"
+  },
+  "color_yellow": {
+    "message": "노란색"
+  },
+  "color_green": {
+    "message": "초록색"
+  },
+  "color_pink": {
+    "message": "분홍색"
+  },
+  "color_purple": {
+    "message": "보라색"
+  },
+  "color_cyan": {
+    "message": "청록색"
+  },
+  "color_orange": {
+    "message": "주황색"
+  }
+}

@@ -1,0 +1,24 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Spaces</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <section id="favs-section"><ul id="favs" class="favs"></ul></section>
+  <header id="header" data-i18n-title="renameHint"></header>
+  <section>
+    <div class="label" data-i18n="pins">Pins<button id="new-folder" data-i18n-title="newFolder">＋📂</button></div>
+    <ul id="pins" class="list"></ul>
+  </section>
+  <hr>
+  <section class="grow">
+    <div class="label" data-i18n="openTabs">Open tabs <span id="tabs-count" class="count"></span></div>
+    <ul id="tabs" class="list"></ul>
+  </section>
+  <button id="pin-current" data-i18n="pinCurrent">＋ Pin current tab</button>
+  <nav id="bar"></nav>
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>

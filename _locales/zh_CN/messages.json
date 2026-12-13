@@ -1,0 +1,242 @@
+{
+  "extName": {
+    "message": "Spaces"
+  },
+  "extDescription": {
+    "message": "Arc 式 Spaces：标签组 + 书签，收藏同步到手机。"
+  },
+  "toggleSidePanel": {
+    "message": "打开/关闭 Spaces 侧边栏"
+  },
+  "defaultSpace": {
+    "message": "默认"
+  },
+  "emptyHeader": {
+    "message": "点 ＋ 创建一个 Space"
+  },
+  "renameHint": {
+    "message": "双击重命名"
+  },
+  "pins": {
+    "message": "固定"
+  },
+  "openTabs": {
+    "message": "打开的标签"
+  },
+  "dragToPin": {
+    "message": "把标签拖到这里固定"
+  },
+  "dragToFavorite": {
+    "message": "拖标签到这里，在每个 Space 都能用"
+  },
+  "pinCurrent": {
+    "message": "＋ 固定当前标签"
+  },
+  "newSpace": {
+    "message": "新建 Space"
+  },
+  "deleteSpace": {
+    "message": "删除 Space"
+  },
+  "confirmDelete": {
+    "message": "再点一次删除"
+  },
+  "untitled": {
+    "message": "（无标题）"
+  },
+  "close": {
+    "message": "关闭"
+  },
+  "switchSpace1": {
+    "message": "切换到第 1 个 Space"
+  },
+  "switchSpace2": {
+    "message": "切换到第 2 个 Space"
+  },
+  "switchSpace3": {
+    "message": "切换到第 3 个 Space"
+  },
+  "switchSpace4": {
+    "message": "切换到第 4 个 Space"
+  },
+  "switchSpace5": {
+    "message": "切换到第 5 个 Space"
+  },
+  "switchSpace6": {
+    "message": "切换到第 6 个 Space"
+  },
+  "switchSpace7": {
+    "message": "切换到第 7 个 Space"
+  },
+  "switchSpace8": {
+    "message": "切换到第 8 个 Space"
+  },
+  "switchSpace9": {
+    "message": "切换到第 9 个 Space"
+  },
+  "settings": {
+    "message": "设置"
+  },
+  "optionsTitle": {
+    "message": "Spaces 设置"
+  },
+  "shortcutsHeading": {
+    "message": "快捷键"
+  },
+  "shortcutNotSet": {
+    "message": "未设置"
+  },
+  "changeShortcuts": {
+    "message": "修改快捷键"
+  },
+  "panelShortcutNote": {
+    "message": "在侧边栏里：$KEYS$ 切换到第 n 个 Space。",
+    "placeholders": {
+      "keys": {
+        "content": "$1",
+        "example": "Alt+1–9"
+      }
+    }
+  },
+  "autoSwitchHeading": {
+    "message": "自动切换"
+  },
+  "autoSwitchLabel": {
+    "message": "自动把已保存的网站移到所属 Space"
+  },
+  "autoSwitchHint": {
+    "message": "标签页打开某个 Space 里保存过的网站（固定标签或下方的额外域名）时，会自动移到那个 Space。其他网站不会移动。默认关闭。"
+  },
+  "spacesHeading": {
+    "message": "Spaces"
+  },
+  "spacesHint": {
+    "message": "每个 Space 拥有其固定标签的网站，以及额外添加的域名；域名同时覆盖其子域名。标红的域名属于多个 Space，不会自动切换。"
+  },
+  "fromPins": {
+    "message": "来自固定标签"
+  },
+  "extraDomains": {
+    "message": "额外域名"
+  },
+  "noPinDomains": {
+    "message": "还没有固定网站"
+  },
+  "noExtraDomains": {
+    "message": "无"
+  },
+  "domainPlaceholder": {
+    "message": "例如 taobao.com"
+  },
+  "addDomain": {
+    "message": "添加"
+  },
+  "remove": {
+    "message": "移除"
+  },
+  "conflictWith": {
+    "message": "同时属于 $SPACES$，不会自动切换",
+    "placeholders": {
+      "spaces": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSpaces": {
+    "message": "还没有 Space，请先在侧边栏创建。"
+  },
+  "importHeading": {
+    "message": "从书签添加"
+  },
+  "importHint": {
+    "message": "勾选书签，复制到某个 Space 作为固定标签。原书签保持不变。"
+  },
+  "importTarget": {
+    "message": "添加到"
+  },
+  "addAsPins": {
+    "message": "添加为固定标签"
+  },
+  "importEmpty": {
+    "message": "没有其他书签。"
+  },
+  "importAdded": {
+    "message": "已添加 $COUNT$ 个固定标签。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "importFailed": {
+    "message": "导入失败（已添加 $COUNT$ 个）。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "focusMode": {
+    "message": "专注模式"
+  },
+  "focusOn": {
+    "message": "专注中"
+  },
+  "notInSpace": {
+    "message": "不在这个 Space 的网站里"
+  },
+  "focusBack": {
+    "message": "返回"
+  },
+  "focusOnce": {
+    "message": "仅这次打开"
+  },
+  "focusAllow": {
+    "message": "加入白名单"
+  },
+  "allowlist": {
+    "message": "白名单"
+  },
+  "focusHint": {
+    "message": "打开不属于这个 Space 的网站前会先问你。"
+  },
+  "focusPageTitle": {
+    "message": "专注模式"
+  },
+  "newFolder": {
+    "message": "新建文件夹"
+  },
+  "folderDefault": {
+    "message": "新文件夹"
+  },
+  "deleteFolder": {
+    "message": "删除文件夹"
+  },
+  "color_grey": {
+    "message": "灰色"
+  },
+  "color_blue": {
+    "message": "蓝色"
+  },
+  "color_red": {
+    "message": "红色"
+  },
+  "color_yellow": {
+    "message": "黄色"
+  },
+  "color_green": {
+    "message": "绿色"
+  },
+  "color_pink": {
+    "message": "粉色"
+  },
+  "color_purple": {
+    "message": "紫色"
+  },
+  "color_cyan": {
+    "message": "青色"
+  },
+  "color_orange": {
+    "message": "橙色"
+  }
+}

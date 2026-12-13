@@ -1,0 +1,164 @@
+import { ensureRoot, listSpaces, tidyFavorites, pinIdsInTree } from "./lib/bookmarks.js";
+import { adoptTab, switchTo, refillSpace, NO_GROUP } from "./lib/groups.js";
+import { hostChanged } from "./lib/route.js";
+import { routeTab } from "./lib/router.js";
+import { checkFocus, blockPageUrl } from "./lib/focusGuard.js";
+import { unbindTab, unbindPin } from "./lib/pinTabs.js";
+import { getCurrentSpaceId, setCurrentSpaceId, getSpaceColors, setSpaceColor, withColors, setFocusPass, getFocusBack, setFocusBack } from "./lib/state.js";
+
+const enablePanel = () =>
+  chrome.sidePanel.setPanelBehavior({ openPanelOnActionClick: true }).catch(() => {});
+
+chrome.runtime.onInstalled.addListener((details) => {
+  enablePanel();
+  if (details.reason === "install") chrome.runtime.openOptionsPage().catch(() => {});
+});
+chrome.runtime.onStartup.addListener(enablePanel);
+enablePanel();
+
+chrome.tabs.onCreated.addListener((created) => {
+  // Give Chrome (and openPin/switchTo) time to group the tab themselves.
+  setTimeout(() => serial(created.windowId, () => adopt(created)).catch(() => {}), 300);
+});
+
+// Run adopt/route work for one window strictly one at a time (adopt vs. route, redirect chains, and two
+// tabs routed to a Space that has no group yet must not each create one).
+const chains = new Map();
+function serial(windowId, fn) {
+  const next = (chains.get(windowId) ?? Promise.resolve()).catch(() => {}).then(fn);
+  chains.set(windowId, next);
+  const clear = () => { if (chains.get(windowId) === next) chains.delete(windowId); };
+  next.then(clear, clear);
+  return next;
+}
+
+async function adopt(created) {
+  let tab;
+  try {
+    tab = await chrome.tabs.get(created.id);
+  } catch {
+    return; // tab is gone
+  }
+  if (tab.pinned || tab.groupId !== NO_GROUP) return;
+  try {
+    if ((await chrome.windows.get(tab.windowId)).type !== "normal") return;
+  } catch {
+    return;
+  }
+  const currentId = await getCurrentSpaceId(chrome.storage, tab.windowId);
+  if (!currentId) return;
+  const rootId = await ensureRoot(chrome.bookmarks);
+  const spaces = await withColors(chrome.storage, await listSpaces(chrome.bookmarks, rootId));
+  const space = spaces.find((s) => s.id === currentId);
+  if (!space) return;
+  await adoptTab({ tabs: chrome.tabs, tabGroups: chrome.tabGroups }, tab, space);
+}
+
+// Keep the current-Space pointer in sync when the user activates a tab in a Space's group.
+chrome.tabs.onActivated.addListener(({ tabId, windowId }) => {
+  syncCurrent(tabId, windowId).catch(() => {});
+});
+
+async function syncCurrent(tabId, windowId) {
+  const tab = await chrome.tabs.get(tabId);
+  if (tab.groupId === NO_GROUP) return;
+  const group = await chrome.tabGroups.get(tab.groupId);
+  const rootId = await ensureRoot(chrome.bookmarks);
+  const spaces = await listSpaces(chrome.bookmarks, rootId);
+  const space = spaces.find((s) => s.title === group.title);
+  if (space) await setCurrentSpaceId(chrome.storage, windowId ?? tab.windowId, space.id);
+}
+
+// Drop pin bindings when their tab or bookmark goes away.
+chrome.tabs.onRemoved.addListener((tabId, removeInfo) => {
+  if (!removeInfo?.isWindowClosing) serial(removeInfo.windowId, () => refill(removeInfo.windowId)).catch(() => {});
+  lastHost.delete(tabId);
+  setFocusBack(chrome.storage, tabId, null).catch(() => {});
+  setFocusPass(chrome.storage, tabId, null).catch(() => {});
+  unbindTab(chrome.storage, tabId).catch(() => {});
+});
+// Closing the current Space's last tab (e.g. ⌘W) keeps you in that Space on a blank tab.
+async function refill(windowId) {
+  if ((await chrome.windows.get(windowId)).type !== "normal") return;
+  const currentId = await getCurrentSpaceId(chrome.storage, windowId);
+  if (!currentId) return;
+  const spaces = await withColors(chrome.storage, await listSpaces(chrome.bookmarks, await ensureRoot(chrome.bookmarks)));
+  const space = spaces.find((s) => s.id === currentId);
+  if (space) await refillSpace({ tabs: chrome.tabs, tabGroups: chrome.tabGroups }, windowId, space, spaces);
+}
+
+// Keep favorites above the Space folders, so they're at the top on every device.
+async function tidy() {
+  await tidyFavorites(chrome.bookmarks, await ensureRoot(chrome.bookmarks));
+}
+const tidyIfRoot = (_id, node) => {
+  ensureRoot(chrome.bookmarks)
+    .then((rootId) => (node.parentId === rootId ? tidy() : undefined))
+    .catch(() => {});
+};
+chrome.bookmarks.onCreated.addListener(tidyIfRoot);
+chrome.bookmarks.onMoved.addListener(tidyIfRoot); // moveInfo also carries parentId
+chrome.runtime.onStartup.addListener(() => tidy().catch(() => {}));
+chrome.runtime.onInstalled.addListener(() => tidy().catch(() => {}));
+
+chrome.bookmarks.onRemoved.addListener((id, removeInfo) => {
+  const ids = removeInfo?.node ? pinIdsInTree(removeInfo.node) : [id];
+  // sequential: unbindPin is a read-modify-write on session storage
+  (async () => { for (const pinId of ids) await unbindPin(chrome.storage, pinId); })().catch(() => {});
+});
+
+// Remember a color the user picks for a Space's group in Chrome's own tab-group menu.
+chrome.tabGroups.onUpdated.addListener((group) => {
+  rememberColor(group).catch(() => {});
+});
+
+async function rememberColor(group) {
+  if (!group.title) return;
+  const rootId = await ensureRoot(chrome.bookmarks);
+  const space = (await listSpaces(chrome.bookmarks, rootId)).find((s) => s.title === group.title);
+  if (!space) return;
+  if ((await getSpaceColors(chrome.storage))[space.id] === group.color) return;
+  await setSpaceColor(chrome.storage, space.id, group.color);
+}
+
+// "Switch to Space N" commands (no default keys; the user binds them at chrome://extensions/shortcuts).
+chrome.commands.onCommand.addListener((command, tab) => {
+  const m = /^space-([1-9])$/.exec(command);
+  if (m) switchToNth(Number(m[1]), tab?.windowId).catch(() => {});
+});
+
+async function switchToNth(n, windowId) {
+  windowId ??= (await chrome.windows.getLastFocused({ windowTypes: ["normal"] })).id;
+  const rootId = await ensureRoot(chrome.bookmarks);
+  const spaces = await withColors(chrome.storage, await listSpaces(chrome.bookmarks, rootId));
+  const space = spaces[n - 1];
+  if (!space) return;
+  await setCurrentSpaceId(chrome.storage, windowId, space.id);
+  await switchTo({ tabs: chrome.tabs, tabGroups: chrome.tabGroups }, windowId, space, spaces);
+}
+
+// Auto-route a tab to the Space that owns its site whenever its URL changes.
+const lastHost = new Map();
+// The last rule-allowed URL per tab (the block page's "back" target) lives in chrome.storage.session (focusBack).
+chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
+  if (!changeInfo.url) return;
+  // Only a host change routes; same-site navigation must not undo a manual move between Spaces.
+  if (!hostChanged(lastHost, tabId, changeInfo.url)) return;
+  serial(tab.windowId, () => autoRoute(tabId)).catch(() => {});
+});
+
+async function autoRoute(tabId) {
+  const tab = await chrome.tabs.get(tabId);
+  if ((await chrome.windows.get(tab.windowId)).type !== "normal") return;
+  const env = { tabsApi: { tabs: chrome.tabs, tabGroups: chrome.tabGroups }, bookmarks: chrome.bookmarks, storage: chrome.storage };
+  const url = tab.url || tab.pendingUrl;
+  const r = await checkFocus(env, tab);
+  if (r.blocked) {
+    const base = chrome.runtime.getURL("src/focus/index.html");
+    await chrome.tabs.update(tab.id, { url: blockPageUrl(base, { url, spaceId: r.spaceId, back: (await getFocusBack(chrome.storage, tabId)) ?? undefined }) });
+    return;
+  }
+  // Record only URLs allowed by the rules (not via a one-time pass).
+  if (r.host && (!r.focused || !r.passed)) await setFocusBack(chrome.storage, tabId, url);
+  if (!r.focused) await routeTab(env, tab); // focus wins over auto-routing
+}

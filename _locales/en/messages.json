@@ -1,0 +1,242 @@
+{
+  "extName": {
+    "message": "Spaces"
+  },
+  "extDescription": {
+    "message": "Arc-style Spaces for Chrome: tab groups + bookmarks that sync to your phone."
+  },
+  "toggleSidePanel": {
+    "message": "Toggle Spaces side panel"
+  },
+  "defaultSpace": {
+    "message": "Default"
+  },
+  "emptyHeader": {
+    "message": "Click ＋ to create a Space"
+  },
+  "renameHint": {
+    "message": "Double-click to rename"
+  },
+  "pins": {
+    "message": "Pins"
+  },
+  "openTabs": {
+    "message": "Open tabs"
+  },
+  "dragToPin": {
+    "message": "Drag tabs here to pin"
+  },
+  "dragToFavorite": {
+    "message": "Drag a tab here to keep it in every Space"
+  },
+  "pinCurrent": {
+    "message": "＋ Pin current tab"
+  },
+  "newSpace": {
+    "message": "New Space"
+  },
+  "deleteSpace": {
+    "message": "Delete Space"
+  },
+  "confirmDelete": {
+    "message": "Click again to delete"
+  },
+  "untitled": {
+    "message": "(untitled)"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "switchSpace1": {
+    "message": "Switch to Space 1"
+  },
+  "switchSpace2": {
+    "message": "Switch to Space 2"
+  },
+  "switchSpace3": {
+    "message": "Switch to Space 3"
+  },
+  "switchSpace4": {
+    "message": "Switch to Space 4"
+  },
+  "switchSpace5": {
+    "message": "Switch to Space 5"
+  },
+  "switchSpace6": {
+    "message": "Switch to Space 6"
+  },
+  "switchSpace7": {
+    "message": "Switch to Space 7"
+  },
+  "switchSpace8": {
+    "message": "Switch to Space 8"
+  },
+  "switchSpace9": {
+    "message": "Switch to Space 9"
+  },
+  "settings": {
+    "message": "Settings"
+  },
+  "optionsTitle": {
+    "message": "Spaces settings"
+  },
+  "shortcutsHeading": {
+    "message": "Keyboard shortcuts"
+  },
+  "shortcutNotSet": {
+    "message": "Not set"
+  },
+  "changeShortcuts": {
+    "message": "Change shortcuts"
+  },
+  "panelShortcutNote": {
+    "message": "In the side panel: $KEYS$ switches to the nth Space.",
+    "placeholders": {
+      "keys": {
+        "content": "$1",
+        "example": "Alt+1–9"
+      }
+    }
+  },
+  "autoSwitchHeading": {
+    "message": "Auto-switch"
+  },
+  "autoSwitchLabel": {
+    "message": "Move saved sites into their Space automatically"
+  },
+  "autoSwitchHint": {
+    "message": "When a tab opens a site saved in a Space (a pin or an extra domain below), it moves into that Space. Other sites never move. Off by default."
+  },
+  "spacesHeading": {
+    "message": "Spaces"
+  },
+  "spacesHint": {
+    "message": "Each Space owns the sites of its pins plus any extra domains. A domain also covers its subdomains. Red domains belong to more than one Space and won't auto-switch."
+  },
+  "fromPins": {
+    "message": "From pins"
+  },
+  "extraDomains": {
+    "message": "Extra domains"
+  },
+  "noPinDomains": {
+    "message": "No pinned sites yet"
+  },
+  "noExtraDomains": {
+    "message": "None"
+  },
+  "domainPlaceholder": {
+    "message": "e.g. taobao.com"
+  },
+  "addDomain": {
+    "message": "Add"
+  },
+  "remove": {
+    "message": "Remove"
+  },
+  "conflictWith": {
+    "message": "Also in $SPACES$ — won't auto-switch",
+    "placeholders": {
+      "spaces": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSpaces": {
+    "message": "No Spaces yet. Create one from the side panel."
+  },
+  "importHeading": {
+    "message": "Add from bookmarks"
+  },
+  "importHint": {
+    "message": "Tick bookmarks to copy into a Space as pins. Your original bookmarks stay where they are."
+  },
+  "importTarget": {
+    "message": "Add to"
+  },
+  "addAsPins": {
+    "message": "Add as pins"
+  },
+  "importEmpty": {
+    "message": "No other bookmarks found."
+  },
+  "importAdded": {
+    "message": "Added $COUNT$ pin(s).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "importFailed": {
+    "message": "Import failed after $COUNT$ pin(s).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "focusMode": {
+    "message": "Focus mode"
+  },
+  "focusOn": {
+    "message": "Focusing"
+  },
+  "notInSpace": {
+    "message": "isn't one of this Space's sites"
+  },
+  "focusBack": {
+    "message": "Back"
+  },
+  "focusOnce": {
+    "message": "Just this once"
+  },
+  "focusAllow": {
+    "message": "Add to allowlist"
+  },
+  "allowlist": {
+    "message": "Allowlist"
+  },
+  "focusHint": {
+    "message": "Sites outside this Space ask before opening."
+  },
+  "focusPageTitle": {
+    "message": "Focus mode"
+  },
+  "newFolder": {
+    "message": "New folder"
+  },
+  "folderDefault": {
+    "message": "New folder"
+  },
+  "deleteFolder": {
+    "message": "Delete folder"
+  },
+  "color_grey": {
+    "message": "Grey"
+  },
+  "color_blue": {
+    "message": "Blue"
+  },
+  "color_red": {
+    "message": "Red"
+  },
+  "color_yellow": {
+    "message": "Yellow"
+  },
+  "color_green": {
+    "message": "Green"
+  },
+  "color_pink": {
+    "message": "Pink"
+  },
+  "color_purple": {
+    "message": "Purple"
+  },
+  "color_cyan": {
+    "message": "Cyan"
+  },
+  "color_orange": {
+    "message": "Orange"
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "extName": {
+    "message": "Spaces"
+  },
+  "extDescription": {
+    "message": "Arc 風の Spaces を Chrome に：タブグループ + スマホと同期するブックマーク。"
+  },
+  "toggleSidePanel": {
+    "message": "Spaces サイドパネルを開く/閉じる"
+  },
+  "defaultSpace": {
+    "message": "デフォルト"
+  },
+  "emptyHeader": {
+    "message": "＋ をクリックして Space を作成"
+  },
+  "renameHint": {
+    "message": "ダブルクリックで名前を変更"
+  },
+  "pins": {
+    "message": "ピン留め"
+  },
+  "openTabs": {
+    "message": "開いているタブ"
+  },
+  "dragToPin": {
+    "message": "タブをここにドラッグしてピン留め"
+  },
+  "dragToFavorite": {
+    "message": "タブをここにドラッグすると、すべての Space で使えます"
+  },
+  "pinCurrent": {
+    "message": "＋ 現在のタブをピン留め"
+  },
+  "newSpace": {
+    "message": "新しい Space"
+  },
+  "deleteSpace": {
+    "message": "Space を削除"
+  },
+  "confirmDelete": {
+    "message": "もう一度クリックで削除"
+  },
+  "untitled": {
+    "message": "（無題）"
+  },
+  "close": {
+    "message": "閉じる"
+  },
+  "switchSpace1": {
+    "message": "1 番目の Space に切り替え"
+  },
+  "switchSpace2": {
+    "message": "2 番目の Space に切り替え"
+  },
+  "switchSpace3": {
+    "message": "3 番目の Space に切り替え"
+  },
+  "switchSpace4": {
+    "message": "4 番目の Space に切り替え"
+  },
+  "switchSpace5": {
+    "message": "5 番目の Space に切り替え"
+  },
+  "switchSpace6": {
+    "message": "6 番目の Space に切り替え"
+  },
+  "switchSpace7": {
+    "message": "7 番目の Space に切り替え"
+  },
+  "switchSpace8": {
+    "message": "8 番目の Space に切り替え"
+  },
+  "switchSpace9": {
+    "message": "9 番目の Space に切り替え"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "optionsTitle": {
+    "message": "Spaces の設定"
+  },
+  "shortcutsHeading": {
+    "message": "キーボードショートカット"
+  },
+  "shortcutNotSet": {
+    "message": "未設定"
+  },
+  "changeShortcuts": {
+    "message": "ショートカットを変更"
+  },
+  "panelShortcutNote": {
+    "message": "サイドパネルでは $KEYS$ で n 番目の Space に切り替えます。",
+    "placeholders": {
+      "keys": {
+        "content": "$1",
+        "example": "Alt+1–9"
+      }
+    }
+  },
+  "autoSwitchHeading": {
+    "message": "自動切り替え"
+  },
+  "autoSwitchLabel": {
+    "message": "保存済みのサイトを所属する Space に自動で移動"
+  },
+  "autoSwitchHint": {
+    "message": "タブが Space に保存されたサイト（ピン留めまたは下の追加ドメイン）を開くと、その Space に移動します。その他のサイトは移動しません。デフォルトはオフです。"
+  },
+  "spacesHeading": {
+    "message": "Spaces"
+  },
+  "spacesHint": {
+    "message": "各 Space は、ピン留めしたサイトと追加ドメインを持ちます。ドメインはサブドメインも含みます。赤いドメインは複数の Space に属しているため、自動切り替えされません。"
+  },
+  "fromPins": {
+    "message": "ピン留めから"
+  },
+  "extraDomains": {
+    "message": "追加ドメイン"
+  },
+  "noPinDomains": {
+    "message": "まだピン留めしたサイトはありません"
+  },
+  "noExtraDomains": {
+    "message": "なし"
+  },
+  "domainPlaceholder": {
+    "message": "例：amazon.co.jp"
+  },
+  "addDomain": {
+    "message": "追加"
+  },
+  "remove": {
+    "message": "削除"
+  },
+  "conflictWith": {
+    "message": "$SPACES$ にも含まれています — 自動切り替えされません",
+    "placeholders": {
+      "spaces": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSpaces": {
+    "message": "まだ Space がありません。サイドパネルから作成してください。"
+  },
+  "importHeading": {
+    "message": "ブックマークから追加"
+  },
+  "importHint": {
+    "message": "チェックしたブックマークを Space にピン留めとしてコピーします。元のブックマークはそのまま残ります。"
+  },
+  "importTarget": {
+    "message": "追加先"
+  },
+  "addAsPins": {
+    "message": "ピン留めとして追加"
+  },
+  "importEmpty": {
+    "message": "他のブックマークは見つかりませんでした。"
+  },
+  "importAdded": {
+    "message": "$COUNT$ 件のピン留めを追加しました。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "importFailed": {
+    "message": "インポートに失敗しました（$COUNT$ 件は追加済み）。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "focusMode": {
+    "message": "集中モード"
+  },
+  "focusOn": {
+    "message": "集中中"
+  },
+  "notInSpace": {
+    "message": "はこの Space のサイトではありません"
+  },
+  "focusBack": {
+    "message": "戻る"
+  },
+  "focusOnce": {
+    "message": "今回だけ開く"
+  },
+  "focusAllow": {
+    "message": "許可リストに追加"
+  },
+  "allowlist": {
+    "message": "許可リスト"
+  },
+  "focusHint": {
+    "message": "この Space 以外のサイトを開く前に確認します。"
+  },
+  "focusPageTitle": {
+    "message": "集中モード"
+  },
+  "newFolder": {
+    "message": "新しいフォルダ"
+  },
+  "folderDefault": {
+    "message": "新しいフォルダ"
+  },
+  "deleteFolder": {
+    "message": "フォルダを削除"
+  },
+  "color_grey": {
+    "message": "グレー"
+  },
+  "color_blue": {
+    "message": "青"
+  },
+  "color_red": {
+    "message": "赤"
+  },
+  "color_yellow": {
+    "message": "黄"
+  },
+  "color_green": {
+    "message": "緑"
+  },
+  "color_pink": {
+    "message": "ピンク"
+  },
+  "color_purple": {
+    "message": "紫"
+  },
+  "color_cyan": {
+    "message": "シアン"
+  },
+  "color_orange": {
+    "message": "オレンジ"
+  }
+}

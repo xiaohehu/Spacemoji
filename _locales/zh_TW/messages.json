@@ -1,0 +1,242 @@
+{
+  "extName": {
+    "message": "Spaces"
+  },
+  "extDescription": {
+    "message": "Arc 風格的 Spaces：分頁群組 + 書籤，收藏同步到手機。"
+  },
+  "toggleSidePanel": {
+    "message": "開啟/關閉 Spaces 側邊欄"
+  },
+  "defaultSpace": {
+    "message": "預設"
+  },
+  "emptyHeader": {
+    "message": "點 ＋ 建立一個 Space"
+  },
+  "renameHint": {
+    "message": "按兩下重新命名"
+  },
+  "pins": {
+    "message": "釘選"
+  },
+  "openTabs": {
+    "message": "開啟的分頁"
+  },
+  "dragToPin": {
+    "message": "把分頁拖到這裡釘選"
+  },
+  "dragToFavorite": {
+    "message": "把分頁拖到這裡，在每個 Space 都能用"
+  },
+  "pinCurrent": {
+    "message": "＋ 釘選目前分頁"
+  },
+  "newSpace": {
+    "message": "新增 Space"
+  },
+  "deleteSpace": {
+    "message": "刪除 Space"
+  },
+  "confirmDelete": {
+    "message": "再點一次刪除"
+  },
+  "untitled": {
+    "message": "（無標題）"
+  },
+  "close": {
+    "message": "關閉"
+  },
+  "switchSpace1": {
+    "message": "切換到第 1 個 Space"
+  },
+  "switchSpace2": {
+    "message": "切換到第 2 個 Space"
+  },
+  "switchSpace3": {
+    "message": "切換到第 3 個 Space"
+  },
+  "switchSpace4": {
+    "message": "切換到第 4 個 Space"
+  },
+  "switchSpace5": {
+    "message": "切換到第 5 個 Space"
+  },
+  "switchSpace6": {
+    "message": "切換到第 6 個 Space"
+  },
+  "switchSpace7": {
+    "message": "切換到第 7 個 Space"
+  },
+  "switchSpace8": {
+    "message": "切換到第 8 個 Space"
+  },
+  "switchSpace9": {
+    "message": "切換到第 9 個 Space"
+  },
+  "settings": {
+    "message": "設定"
+  },
+  "optionsTitle": {
+    "message": "Spaces 設定"
+  },
+  "shortcutsHeading": {
+    "message": "鍵盤快速鍵"
+  },
+  "shortcutNotSet": {
+    "message": "未設定"
+  },
+  "changeShortcuts": {
+    "message": "變更快速鍵"
+  },
+  "panelShortcutNote": {
+    "message": "在側邊欄中：$KEYS$ 切換到第 n 個 Space。",
+    "placeholders": {
+      "keys": {
+        "content": "$1",
+        "example": "Alt+1–9"
+      }
+    }
+  },
+  "autoSwitchHeading": {
+    "message": "自動切換"
+  },
+  "autoSwitchLabel": {
+    "message": "自動把已儲存的網站移到所屬 Space"
+  },
+  "autoSwitchHint": {
+    "message": "分頁開啟某個 Space 中儲存過的網站（釘選或下方的額外網域）時，會自動移到那個 Space。其他網站不會移動。預設為關閉。"
+  },
+  "spacesHeading": {
+    "message": "Spaces"
+  },
+  "spacesHint": {
+    "message": "每個 Space 擁有其釘選的網站，以及額外加入的網域；網域同時涵蓋其子網域。標紅的網域屬於多個 Space，不會自動切換。"
+  },
+  "fromPins": {
+    "message": "來自釘選"
+  },
+  "extraDomains": {
+    "message": "額外網域"
+  },
+  "noPinDomains": {
+    "message": "還沒有釘選的網站"
+  },
+  "noExtraDomains": {
+    "message": "無"
+  },
+  "domainPlaceholder": {
+    "message": "例如 shopee.tw"
+  },
+  "addDomain": {
+    "message": "新增"
+  },
+  "remove": {
+    "message": "移除"
+  },
+  "conflictWith": {
+    "message": "同時屬於 $SPACES$，不會自動切換",
+    "placeholders": {
+      "spaces": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSpaces": {
+    "message": "還沒有 Space，請先在側邊欄建立。"
+  },
+  "importHeading": {
+    "message": "從書籤新增"
+  },
+  "importHint": {
+    "message": "勾選書籤，複製到某個 Space 作為釘選。原書籤保持不變。"
+  },
+  "importTarget": {
+    "message": "新增到"
+  },
+  "addAsPins": {
+    "message": "新增為釘選"
+  },
+  "importEmpty": {
+    "message": "沒有其他書籤。"
+  },
+  "importAdded": {
+    "message": "已新增 $COUNT$ 個釘選。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "importFailed": {
+    "message": "匯入失敗（已新增 $COUNT$ 個）。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "focusMode": {
+    "message": "專注模式"
+  },
+  "focusOn": {
+    "message": "專注中"
+  },
+  "notInSpace": {
+    "message": "不在這個 Space 的網站裡"
+  },
+  "focusBack": {
+    "message": "返回"
+  },
+  "focusOnce": {
+    "message": "僅這次開啟"
+  },
+  "focusAllow": {
+    "message": "加入允許清單"
+  },
+  "allowlist": {
+    "message": "允許清單"
+  },
+  "focusHint": {
+    "message": "開啟不屬於這個 Space 的網站前會先詢問你。"
+  },
+  "focusPageTitle": {
+    "message": "專注模式"
+  },
+  "newFolder": {
+    "message": "新增資料夾"
+  },
+  "folderDefault": {
+    "message": "新資料夾"
+  },
+  "deleteFolder": {
+    "message": "刪除資料夾"
+  },
+  "color_grey": {
+    "message": "灰色"
+  },
+  "color_blue": {
+    "message": "藍色"
+  },
+  "color_red": {
+    "message": "紅色"
+  },
+  "color_yellow": {
+    "message": "黃色"
+  },
+  "color_green": {
+    "message": "綠色"
+  },
+  "color_pink": {
+    "message": "粉紅色"
+  },
+  "color_purple": {
+    "message": "紫色"
+  },
+  "color_cyan": {
+    "message": "青色"
+  },
+  "color_orange": {
+    "message": "橘色"
+  }
+}

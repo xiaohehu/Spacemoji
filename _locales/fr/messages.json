@@ -1,0 +1,242 @@
+{
+  "extName": {
+    "message": "Spaces"
+  },
+  "extDescription": {
+    "message": "Des Spaces à la Arc pour Chrome : groupes d'onglets + favoris synchronisés avec votre téléphone."
+  },
+  "toggleSidePanel": {
+    "message": "Afficher/masquer le panneau Spaces"
+  },
+  "defaultSpace": {
+    "message": "Par défaut"
+  },
+  "emptyHeader": {
+    "message": "Cliquez sur ＋ pour créer un Space"
+  },
+  "renameHint": {
+    "message": "Double-cliquez pour renommer"
+  },
+  "pins": {
+    "message": "Épinglés"
+  },
+  "openTabs": {
+    "message": "Onglets ouverts"
+  },
+  "dragToPin": {
+    "message": "Glissez des onglets ici pour les épingler"
+  },
+  "dragToFavorite": {
+    "message": "Glissez un onglet ici pour le garder dans chaque Space"
+  },
+  "pinCurrent": {
+    "message": "＋ Épingler l'onglet actuel"
+  },
+  "newSpace": {
+    "message": "Nouveau Space"
+  },
+  "deleteSpace": {
+    "message": "Supprimer le Space"
+  },
+  "confirmDelete": {
+    "message": "Cliquez à nouveau pour supprimer"
+  },
+  "untitled": {
+    "message": "(sans titre)"
+  },
+  "close": {
+    "message": "Fermer"
+  },
+  "switchSpace1": {
+    "message": "Passer au Space 1"
+  },
+  "switchSpace2": {
+    "message": "Passer au Space 2"
+  },
+  "switchSpace3": {
+    "message": "Passer au Space 3"
+  },
+  "switchSpace4": {
+    "message": "Passer au Space 4"
+  },
+  "switchSpace5": {
+    "message": "Passer au Space 5"
+  },
+  "switchSpace6": {
+    "message": "Passer au Space 6"
+  },
+  "switchSpace7": {
+    "message": "Passer au Space 7"
+  },
+  "switchSpace8": {
+    "message": "Passer au Space 8"
+  },
+  "switchSpace9": {
+    "message": "Passer au Space 9"
+  },
+  "settings": {
+    "message": "Paramètres"
+  },
+  "optionsTitle": {
+    "message": "Paramètres de Spaces"
+  },
+  "shortcutsHeading": {
+    "message": "Raccourcis clavier"
+  },
+  "shortcutNotSet": {
+    "message": "Non défini"
+  },
+  "changeShortcuts": {
+    "message": "Modifier les raccourcis"
+  },
+  "panelShortcutNote": {
+    "message": "Dans le panneau latéral : $KEYS$ passe au n-ième Space.",
+    "placeholders": {
+      "keys": {
+        "content": "$1",
+        "example": "Alt+1–9"
+      }
+    }
+  },
+  "autoSwitchHeading": {
+    "message": "Changement automatique"
+  },
+  "autoSwitchLabel": {
+    "message": "Déplacer automatiquement les sites enregistrés dans leur Space"
+  },
+  "autoSwitchHint": {
+    "message": "Quand un onglet ouvre un site enregistré dans un Space (un épinglé ou un domaine supplémentaire ci-dessous), il est déplacé dans ce Space. Les autres sites ne bougent jamais. Désactivé par défaut."
+  },
+  "spacesHeading": {
+    "message": "Spaces"
+  },
+  "spacesHint": {
+    "message": "Chaque Space possède les sites de ses épinglés et ses domaines supplémentaires. Un domaine couvre aussi ses sous-domaines. Les domaines en rouge appartiennent à plusieurs Spaces et ne déclenchent pas de changement automatique."
+  },
+  "fromPins": {
+    "message": "Depuis les épinglés"
+  },
+  "extraDomains": {
+    "message": "Domaines supplémentaires"
+  },
+  "noPinDomains": {
+    "message": "Aucun site épinglé pour l'instant"
+  },
+  "noExtraDomains": {
+    "message": "Aucun"
+  },
+  "domainPlaceholder": {
+    "message": "ex. amazon.fr"
+  },
+  "addDomain": {
+    "message": "Ajouter"
+  },
+  "remove": {
+    "message": "Retirer"
+  },
+  "conflictWith": {
+    "message": "Aussi dans $SPACES$ — pas de changement automatique",
+    "placeholders": {
+      "spaces": {
+        "content": "$1"
+      }
+    }
+  },
+  "noSpaces": {
+    "message": "Aucun Space pour l'instant. Créez-en un depuis le panneau latéral."
+  },
+  "importHeading": {
+    "message": "Ajouter depuis les favoris"
+  },
+  "importHint": {
+    "message": "Cochez des favoris pour les copier dans un Space comme épinglés. Vos favoris d'origine restent à leur place."
+  },
+  "importTarget": {
+    "message": "Ajouter à"
+  },
+  "addAsPins": {
+    "message": "Ajouter comme épinglés"
+  },
+  "importEmpty": {
+    "message": "Aucun autre favori trouvé."
+  },
+  "importAdded": {
+    "message": "$COUNT$ épinglé(s) ajouté(s).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "importFailed": {
+    "message": "Échec de l'import après $COUNT$ épinglé(s).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "focusMode": {
+    "message": "Mode concentration"
+  },
+  "focusOn": {
+    "message": "Concentration"
+  },
+  "notInSpace": {
+    "message": "ne fait pas partie des sites de ce Space"
+  },
+  "focusBack": {
+    "message": "Retour"
+  },
+  "focusOnce": {
+    "message": "Juste cette fois"
+  },
+  "focusAllow": {
+    "message": "Ajouter à la liste autorisée"
+  },
+  "allowlist": {
+    "message": "Liste autorisée"
+  },
+  "focusHint": {
+    "message": "Les sites hors de ce Space demandent confirmation avant de s'ouvrir."
+  },
+  "focusPageTitle": {
+    "message": "Mode concentration"
+  },
+  "newFolder": {
+    "message": "Nouveau dossier"
+  },
+  "folderDefault": {
+    "message": "Nouveau dossier"
+  },
+  "deleteFolder": {
+    "message": "Supprimer le dossier"
+  },
+  "color_grey": {
+    "message": "Gris"
+  },
+  "color_blue": {
+    "message": "Bleu"
+  },
+  "color_red": {
+    "message": "Rouge"
+  },
+  "color_yellow": {
+    "message": "Jaune"
+  },
+  "color_green": {
+    "message": "Vert"
+  },
+  "color_pink": {
+    "message": "Rose"
+  },
+  "color_purple": {
+    "message": "Violet"
+  },
+  "color_cyan": {
+    "message": "Cyan"
+  },
+  "color_orange": {
+    "message": "Orange"
+  }
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spaces</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <h1 data-i18n="optionsTitle">Spaces settings</h1>
+
+    <section id="shortcuts">
+      <h2 data-i18n="shortcutsHeading">Keyboard shortcuts</h2>
+      <ul id="commands" class="commands"></ul>
+      <p class="note" id="panel-note"></p>
+      <button id="change-shortcuts" class="btn" data-i18n="changeShortcuts">Change shortcuts</button>
+    </section>
+
+    <section id="auto">
+      <h2 data-i18n="autoSwitchHeading">Auto-switch</h2>
+      <label class="toggle"><input type="checkbox" id="auto-route"> <span data-i18n="autoSwitchLabel">Move saved sites to their Space</span></label>
+      <p class="note" data-i18n="autoSwitchHint">Hint</p>
+    </section>
+
+    <section id="spaces-section">
+      <h2 data-i18n="spacesHeading">Spaces</h2>
+      <p class="note" data-i18n="spacesHint">Hint</p>
+      <div id="spaces"></div>
+    </section>
+
+    <section id="import">
+      <h2 data-i18n="importHeading">Add from bookmarks</h2>
+      <p class="note" data-i18n="importHint">Hint</p>
+      <div id="tree" class="tree"></div>
+      <div class="import-bar">
+        <label><span data-i18n="importTarget">Add to</span> <select id="import-space"></select></label>
+        <button id="import-go" class="btn primary" data-i18n="addAsPins">Add as pins</button>
+        <span id="import-status" class="note"></span>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="options.js"></script>
+</body>
+</html>
