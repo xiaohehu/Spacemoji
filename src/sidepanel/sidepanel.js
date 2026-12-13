@@ -487,6 +487,13 @@ function inlineInput({ value = "", placeholder = "", emptyValue = "", spaces, ex
 
 // Full emoji picker (search + categories) shown next to an inline input; picking swaps the title's leading emoji.
 const EMOJI_DATA = chrome.runtime.getURL(`src/vendor/emoji-data/${PICKER.data}.json`);
+// The picker re-checks its cached data with a HEAD request, which chrome-extension:// URLs reject
+// ("Failed to fetch"). Serve those checks with a GET of the bundled file instead.
+const nativeFetch = window.fetch.bind(window);
+window.fetch = (input, init) =>
+  init?.method === "HEAD" && String(input).startsWith(chrome.runtime.getURL(""))
+    ? nativeFetch(input, { ...init, method: "GET" })
+    : nativeFetch(input, init);
 function emojiPicker(input, onPick) {
   const el = document.createElement("div");
   el.className = "emoji-popover";

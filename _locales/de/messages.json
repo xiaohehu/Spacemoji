@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Spaces"
+    "message": "Spacemoji"
   },
   "extDescription": {
     "message": "Spaces im Arc-Stil für Chrome: Tab-Gruppen + Lesezeichen, die mit deinem Handy synchronisiert werden."
   },
   "toggleSidePanel": {
-    "message": "Spaces-Seitenleiste ein-/ausblenden"
+    "message": "Spacemoji-Seitenleiste ein-/ausblenden"
   },
   "defaultSpace": {
     "message": "Standard"
@@ -78,7 +78,7 @@
     "message": "Einstellungen"
   },
   "optionsTitle": {
-    "message": "Spaces-Einstellungen"
+    "message": "Spacemoji-Einstellungen"
   },
   "shortcutsHeading": {
     "message": "Tastenkürzel"
@@ -202,6 +202,10 @@
   },
   "focusPageTitle": {
     "message": "Fokusmodus"
+  },
+  "focusBlocked": {
+    "message": "Blockiert",
+    "description": "Block page tab title suffix, after the site name"
   },
   "newFolder": {
     "message": "Neuer Ordner"

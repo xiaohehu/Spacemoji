@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Spaces"
+    "message": "Spacemoji"
   },
   "extDescription": {
     "message": "Des Spaces à la Arc pour Chrome : groupes d'onglets + favoris synchronisés avec votre téléphone."
   },
   "toggleSidePanel": {
-    "message": "Afficher/masquer le panneau Spaces"
+    "message": "Afficher/masquer le panneau Spacemoji"
   },
   "defaultSpace": {
     "message": "Par défaut"
@@ -78,7 +78,7 @@
     "message": "Paramètres"
   },
   "optionsTitle": {
-    "message": "Paramètres de Spaces"
+    "message": "Paramètres de Spacemoji"
   },
   "shortcutsHeading": {
     "message": "Raccourcis clavier"
@@ -202,6 +202,10 @@
   },
   "focusPageTitle": {
     "message": "Mode concentration"
+  },
+  "focusBlocked": {
+    "message": "Bloqué",
+    "description": "Block page tab title suffix, after the site name"
   },
   "newFolder": {
     "message": "Nouveau dossier"

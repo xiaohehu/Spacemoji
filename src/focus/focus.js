@@ -21,7 +21,8 @@ function parseTarget(raw) {
 const url = parseTarget(params.get("url"));
 const host = url ? hostOf(url) : null;
 
-document.title = msg("focusPageTitle");
+// Name the tab after the blocked site so the tab strip and side panel show what was stopped.
+document.title = host ? `${host} · ${msg("focusBlocked")}` : msg("focusPageTitle");
 document.documentElement.lang = chrome.i18n.getUILanguage();
 $("back").textContent = msg("focusBack");
 $("once").textContent = msg("focusOnce");

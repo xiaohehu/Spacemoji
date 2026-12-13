@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Spaces"
+    "message": "Spacemoji"
   },
   "extDescription": {
     "message": "Chrome용 Arc 스타일 Spaces: 탭 그룹 + 휴대폰과 동기화되는 북마크."
   },
   "toggleSidePanel": {
-    "message": "Spaces 사이드 패널 열기/닫기"
+    "message": "Spacemoji 사이드 패널 열기/닫기"
   },
   "defaultSpace": {
     "message": "기본"
@@ -78,7 +78,7 @@
     "message": "설정"
   },
   "optionsTitle": {
-    "message": "Spaces 설정"
+    "message": "Spacemoji 설정"
   },
   "shortcutsHeading": {
     "message": "키보드 단축키"
@@ -202,6 +202,10 @@
   },
   "focusPageTitle": {
     "message": "집중 모드"
+  },
+  "focusBlocked": {
+    "message": "차단됨",
+    "description": "Block page tab title suffix, after the site name"
   },
   "newFolder": {
     "message": "새 폴더"

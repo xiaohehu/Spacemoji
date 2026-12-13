@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Spaces"
+    "message": "Spacemoji"
   },
   "extDescription": {
     "message": "Arc 風格的 Spaces：分頁群組 + 書籤，收藏同步到手機。"
   },
   "toggleSidePanel": {
-    "message": "開啟/關閉 Spaces 側邊欄"
+    "message": "開啟/關閉 Spacemoji 側邊欄"
   },
   "defaultSpace": {
     "message": "預設"
@@ -78,7 +78,7 @@
     "message": "設定"
   },
   "optionsTitle": {
-    "message": "Spaces 設定"
+    "message": "Spacemoji 設定"
   },
   "shortcutsHeading": {
     "message": "鍵盤快速鍵"
@@ -202,6 +202,10 @@
   },
   "focusPageTitle": {
     "message": "專注模式"
+  },
+  "focusBlocked": {
+    "message": "已攔截",
+    "description": "Block page tab title suffix, after the site name"
   },
   "newFolder": {
     "message": "新增資料夾"

@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Spaces"
+    "message": "Spacemoji"
   },
   "extDescription": {
     "message": "Arc 風の Spaces を Chrome に：タブグループ + スマホと同期するブックマーク。"
   },
   "toggleSidePanel": {
-    "message": "Spaces サイドパネルを開く/閉じる"
+    "message": "Spacemoji サイドパネルを開く/閉じる"
   },
   "defaultSpace": {
     "message": "デフォルト"
@@ -78,7 +78,7 @@
     "message": "設定"
   },
   "optionsTitle": {
-    "message": "Spaces の設定"
+    "message": "Spacemoji の設定"
   },
   "shortcutsHeading": {
     "message": "キーボードショートカット"
@@ -202,6 +202,10 @@
   },
   "focusPageTitle": {
     "message": "集中モード"
+  },
+  "focusBlocked": {
+    "message": "ブロック済み",
+    "description": "Block page tab title suffix, after the site name"
   },
   "newFolder": {
     "message": "新しいフォルダ"

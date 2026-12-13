@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Spaces"
+    "message": "Spacemoji"
   },
   "extDescription": {
     "message": "Spaces al estilo Arc para Chrome: grupos de pestañas + marcadores que se sincronizan con tu móvil."
   },
   "toggleSidePanel": {
-    "message": "Mostrar/ocultar el panel de Spaces"
+    "message": "Mostrar/ocultar el panel de Spacemoji"
   },
   "defaultSpace": {
     "message": "Predeterminado"
@@ -78,7 +78,7 @@
     "message": "Configuración"
   },
   "optionsTitle": {
-    "message": "Configuración de Spaces"
+    "message": "Configuración de Spacemoji"
   },
   "shortcutsHeading": {
     "message": "Atajos de teclado"
@@ -202,6 +202,10 @@
   },
   "focusPageTitle": {
     "message": "Modo concentración"
+  },
+  "focusBlocked": {
+    "message": "Bloqueado",
+    "description": "Block page tab title suffix, after the site name"
   },
   "newFolder": {
     "message": "Nueva carpeta"

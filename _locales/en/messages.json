@@ -1,12 +1,12 @@
 {
   "extName": {
-    "message": "Spaces"
+    "message": "Spacemoji"
   },
   "extDescription": {
     "message": "Arc-style Spaces for Chrome: tab groups + bookmarks that sync to your phone."
   },
   "toggleSidePanel": {
-    "message": "Toggle Spaces side panel"
+    "message": "Toggle Spacemoji side panel"
   },
   "defaultSpace": {
     "message": "Default"
@@ -78,7 +78,7 @@
     "message": "Settings"
   },
   "optionsTitle": {
-    "message": "Spaces settings"
+    "message": "Spacemoji settings"
   },
   "shortcutsHeading": {
     "message": "Keyboard shortcuts"
@@ -202,6 +202,10 @@
   },
   "focusPageTitle": {
     "message": "Focus mode"
+  },
+  "focusBlocked": {
+    "message": "Blocked",
+    "description": "Block page tab title suffix, after the site name"
   },
   "newFolder": {
     "message": "New folder"
