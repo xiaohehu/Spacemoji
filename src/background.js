@@ -4,6 +4,7 @@ import { hostChanged } from "./lib/route.js";
 import { routeTab } from "./lib/router.js";
 import { checkFocus, blockPageUrl } from "./lib/focusGuard.js";
 import { unbindTab, unbindPin } from "./lib/pinTabs.js";
+import { syncGroupTitles } from "./lib/titleSync.js";
 import { getCurrentSpaceId, setCurrentSpaceId, getSpaceColors, setSpaceColor, withColors, setFocusPass, getFocusBack, setFocusBack } from "./lib/state.js";
 
 const enablePanel = () =>
@@ -106,6 +107,19 @@ chrome.bookmarks.onRemoved.addListener((id, removeInfo) => {
   // sequential: unbindPin is a read-modify-write on session storage
   (async () => { for (const pinId of ids) await unbindPin(chrome.storage, pinId); })().catch(() => {});
 });
+
+// Keep open groups' titles in step with Space folders renamed outside the extension.
+let titleSync = Promise.resolve();
+function syncTitles() {
+  const env = { tabsApi: { tabs: chrome.tabs, tabGroups: chrome.tabGroups }, bookmarks: chrome.bookmarks, storage: chrome.storage };
+  // One at a time: each run reads and then rewrites the last-seen titles.
+  titleSync = titleSync.then(() => syncGroupTitles(env)).catch(() => {});
+}
+chrome.bookmarks.onChanged.addListener((_id, info) => { if (info.url === undefined) syncTitles(); });
+chrome.bookmarks.onCreated.addListener((_id, node) => { if (node.url === undefined) syncTitles(); });
+chrome.bookmarks.onMoved.addListener(syncTitles);
+chrome.runtime.onStartup.addListener(syncTitles);
+chrome.runtime.onInstalled.addListener(syncTitles);
 
 // Remember a color the user picks for a Space's group in Chrome's own tab-group menu.
 chrome.tabGroups.onUpdated.addListener((group) => {

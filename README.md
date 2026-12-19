@@ -58,6 +58,48 @@ Install **[Spacemoji from the Chrome Web Store](https://chromewebstore.google.co
 1. Clone this repo.
 2. In `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the repo folder.
 
+## Moving from Arc
+
+Spacemoji stores everything as bookmarks, so any AI assistant that can read and write files can convert your Arc sidebar.
+
+**1. Back up Arc's sidebar file.** Arc stops working on December 22, 2026. Quit Arc, then copy this file somewhere safe **before uninstalling it**:
+
+- Mac: `~/Library/Application Support/Arc/StorableSidebar.json`
+- Windows: `%LOCALAPPDATA%\Packages\TheBrowserCompany.Arc_*\LocalCache\Local\Arc\StorableSidebar.json`
+
+**2. Give the copy to your AI assistant with this prompt:**
+
+```text
+Convert my Arc sidebar file (StorableSidebar.json) into a bookmarks HTML file that Chrome can import (Netscape bookmark format), named spacemoji-import.html. Write and run a script to do it. Don't retype the links by hand, and don't change the original file.
+
+Output structure:
+- One top-level folder named "Spaces".
+- Directly inside "Spaces", first: my Arc Favorites, as plain bookmarks.
+- Then one folder per Arc Space, in Arc's order, named "<emoji> <Space name>", e.g. "📚 Study". If a Space has no emoji, pick a fitting one.
+- Inside each Space folder: its pinned tabs and pinned folders, keeping Arc's order and nesting.
+
+Notes on Arc's format (check them against the actual file):
+- The data is in sidebar.containers, in the entry that has both "spaces" and "items". Arrays alternate id strings and objects.
+- Each Space lists its containers in newContainerIDs (older files: containerIDs). The id right after the "pinned" marker is the pinned container.
+- Items link to each other through childrenIds and parentID. Follow childrenIds for the order.
+- A tab's address is data.tab.savedURL. Its name is the item's title, or data.tab.savedTitle if that is empty.
+- A Space's emoji is in customInfo.iconType (emoji_v2 or emoji).
+- Favorites are in the containers listed in topAppsContainerIDs.
+
+Rules:
+- Skip unpinned tabs and anything that isn't an http(s) link.
+- Escape special characters in HTML and save as UTF-8.
+- When done, show me the number of links per Space, the number of Favorites, and what you skipped.
+```
+
+**3. Import the result.**
+
+1. Open `chrome://bookmarks`, click ⋮ (top right) › **Import bookmarks**, and choose `spacemoji-import.html`.
+2. Find the imported `Spaces` folder. Chrome may put it inside a folder called *Imported*.
+3. If your bookmarks bar has no `Spaces` folder yet, drag the imported one directly onto **Bookmarks bar**. If it already has one, drag the *contents* of the imported folder into it.
+
+> Your sidebar file contains your links and tab names. Depending on the assistant, they may be sent to its provider, so remove anything private first.
+
 ## Usage
 
 | Action | How |
@@ -117,6 +159,7 @@ node tools/build-emoji-data.mjs <path-to-emoji-picker-element-data> src/vendor/e
 
 - [emoji-picker-element](https://github.com/nolanlawson/emoji-picker-element) (Apache-2.0)
 - Emoji data from [emoji-picker-element-data](https://github.com/nolanlawson/emoji-picker-element-data) / [emojibase](https://github.com/milesj/emojibase) (Apache-2.0 / MIT)
+- Arc sidebar format notes based on [Stackboard](https://github.com/swole/stackboard)'s importer (MIT)
 
 ## License
 

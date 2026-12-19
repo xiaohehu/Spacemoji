@@ -58,6 +58,48 @@ Spacemoji 把 Arc / Dia 的 **Space** 带到 Chrome。在侧边栏点一下 emoj
 1. clone 这个仓库。
 2. 在 `chrome://extensions` 开启 **开发者模式**，点 **加载已解压的扩展程序**，选择仓库目录。
 
+## 从 Arc 迁移
+
+Spacemoji 的所有内容都是书签，所以任何能读写文件的 AI 助手都可以帮你转换 Arc 侧边栏。
+
+**1. 备份 Arc 的侧边栏文件。** Arc 将在 2026 年 12 月 22 日停用。先退出 Arc，然后在**卸载之前**把这个文件复制到安全的地方：
+
+- Mac：`~/Library/Application Support/Arc/StorableSidebar.json`
+- Windows：`%LOCALAPPDATA%\Packages\TheBrowserCompany.Arc_*\LocalCache\Local\Arc\StorableSidebar.json`
+
+**2. 把复制出来的文件和下面的提示词一起交给 AI 助手：**
+
+```text
+把我的 Arc 侧边栏文件（StorableSidebar.json）转换成 Chrome 能导入的书签 HTML 文件（Netscape 书签格式），命名为 spacemoji-import.html。请写脚本并运行来完成，不要手动抄写链接，也不要修改原文件。
+
+输出结构：
+- 最外层只有一个文件夹，名为 "Spaces"。
+- "Spaces" 里最前面直接放我的 Arc Favorites，作为普通书签。
+- 然后每个 Arc Space 一个文件夹，按 Arc 里的顺序，命名为 "<emoji> <Space 名称>"，例如 "📚 学习"。没有 emoji 的 Space，选一个合适的。
+- 每个 Space 文件夹里放它的固定标签和固定文件夹，保持 Arc 里的顺序和层级。
+
+Arc 文件格式说明（请对照实际文件确认）：
+- 数据在 sidebar.containers 中同时含有 "spaces" 和 "items" 的那一项里。数组里 id 字符串和对象交替出现。
+- 每个 Space 的容器列在 newContainerIDs 里（旧文件是 containerIDs），"pinned" 标记后面紧跟的 id 就是固定区的容器。
+- 各项通过 childrenIds 和 parentID 关联，顺序以 childrenIds 为准。
+- 标签的网址是 data.tab.savedURL；名称用该项的 title，为空时用 data.tab.savedTitle。
+- Space 的 emoji 在 customInfo.iconType 里（emoji_v2 或 emoji）。
+- Favorites 在 topAppsContainerIDs 列出的容器里。
+
+规则：
+- 跳过未固定的标签，以及不是 http(s) 的链接。
+- 对 HTML 特殊字符转义，用 UTF-8 保存。
+- 完成后告诉我每个 Space 的链接数、Favorites 数，以及跳过了哪些内容。
+```
+
+**3. 导入结果。**
+
+1. 打开 `chrome://bookmarks`，点右上角 ⋮ ›「导入书签」，选择 `spacemoji-import.html`。
+2. 找到导入的 `Spaces` 文件夹，Chrome 可能会把它放在一个「已导入」文件夹里。
+3. 如果书签栏里还没有 `Spaces` 文件夹，把导入的这个直接拖到**书签栏**下；如果已经有了，就把导入文件夹里的**内容**拖进去。
+
+> 侧边栏文件里有你的链接和标签名称。有些 AI 助手会把它们发送给服务商，请先删掉隐私内容。
+
 ## 使用
 
 | 操作 | 方法 |
@@ -117,6 +159,7 @@ node tools/build-emoji-data.mjs <emoji-picker-element-data 路径> src/vendor/em
 
 - [emoji-picker-element](https://github.com/nolanlawson/emoji-picker-element)（Apache-2.0）
 - Emoji 数据来自 [emoji-picker-element-data](https://github.com/nolanlawson/emoji-picker-element-data) / [emojibase](https://github.com/milesj/emojibase)（Apache-2.0 / MIT）
+- Arc 侧边栏的格式说明参考了 [Stackboard](https://github.com/swole/stackboard) 的导入代码（MIT）
 
 ## 许可证
 
