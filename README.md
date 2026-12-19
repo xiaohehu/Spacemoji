@@ -4,6 +4,8 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/hfmchchnghcoecbgjbjnegdjhdhddgjh?label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/spacemoji/hfmchchnghcoecbgjbjnegdjhdhddgjh) [![Users](https://img.shields.io/chrome-web-store/users/hfmchchnghcoecbgjbjnegdjhdhddgjh)](https://chromewebstore.google.com/detail/spacemoji/hfmchchnghcoecbgjbjnegdjhdhddgjh)
+
 > One emoji, one Space. Arc-style workspaces for Chrome, with focus mode.
 
 Spacemoji brings Arc / Dia-style **Spaces** to Chrome. Click an emoji in the side panel and the whole browser switches context: your *Study* tabs step aside and your *Work* tabs come back, exactly where you left them.
@@ -31,9 +33,13 @@ Spacemoji brings Arc / Dia-style **Spaces** to Chrome. Click an emoji in the sid
 
 ## Install
 
-Spacemoji is not on the Chrome Web Store yet. Requires Chrome 116+.
+Requires Chrome 116+.
 
-### From a GitHub Release (recommended)
+### From the Chrome Web Store (recommended)
+
+Install **[Spacemoji from the Chrome Web Store](https://chromewebstore.google.com/detail/spacemoji/hfmchchnghcoecbgjbjnegdjhdhddgjh)**. Updates are automatic.
+
+### From a GitHub Release
 
 1. Download **`spacemoji-<version>.zip`** from the [latest release](https://github.com/xiaohehu/Spacemoji/releases/latest). Not "Source code".
 2. Unzip it and keep the folder somewhere permanent (e.g. Documents). Chrome loads the extension from this folder, so don't delete or move it.

@@ -12,7 +12,7 @@
 Productivity › Tools (or Workflow & Planning)
 
 ## Description (English)
-One emoji, one Space. Spacemoji brings Arc-style Spaces to Chrome.
+One emoji, one Space. Spacemoji brings emoji-powered Spaces to Chrome.
 
 Click an emoji in the side panel and the whole browser switches context: your Study tabs step aside, your Work tabs come back exactly where you left them.
 
@@ -29,7 +29,7 @@ Private by design: no accounts, no servers, no tracking. Everything stays in you
 Open source: https://github.com/xiaohehu/Spacemoji
 
 ## 描述（简体中文）
-一个 emoji，一个 Space。Spacemoji 把 Arc 风格的 Space 带到 Chrome。
+一个 emoji，一个 Space。Spacemoji 把 emoji 驱动的 Space 带到 Chrome。
 
 在侧边栏点一下 emoji，整个浏览器就切换场景：「学习」的标签收起，「工作」的标签原样回来。
 

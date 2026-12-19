@@ -4,6 +4,8 @@
 
 [English](README.md) | **简体中文**
 
+[![Chrome Web Store](https://img.shields.io/chrome-web-store/v/hfmchchnghcoecbgjbjnegdjhdhddgjh?label=Chrome%20Web%20Store)](https://chromewebstore.google.com/detail/spacemoji/hfmchchnghcoecbgjbjnegdjhdhddgjh) [![Users](https://img.shields.io/chrome-web-store/users/hfmchchnghcoecbgjbjnegdjhdhddgjh)](https://chromewebstore.google.com/detail/spacemoji/hfmchchnghcoecbgjbjnegdjhdhddgjh)
+
 > 一个 emoji，一个 Space。给 Chrome 用的 Arc 风格工作区，自带专注模式。
 
 Spacemoji 把 Arc / Dia 的 **Space** 带到 Chrome。在侧边栏点一下 emoji，整个浏览器就切换到另一个场景：「学习」的标签收起来，「工作」的标签原样回来。
@@ -31,9 +33,13 @@ Spacemoji 把 Arc / Dia 的 **Space** 带到 Chrome。在侧边栏点一下 emoj
 
 ## 安装
 
-还没上架 Chrome 商店。需要 Chrome 116 及以上。
+需要 Chrome 116 及以上。
 
-### 从 GitHub Release 安装（推荐）
+### 从 Chrome 应用商店安装（推荐）
+
+在 **[Chrome 应用商店安装 Spacemoji](https://chromewebstore.google.com/detail/spacemoji/hfmchchnghcoecbgjbjnegdjhdhddgjh)**，之后会自动更新。
+
+### 从 GitHub Release 安装
 
 1. 在 [最新 Release](https://github.com/xiaohehu/Spacemoji/releases/latest) 下载 **`spacemoji-<版本号>.zip`**，不要下载 "Source code"。
 2. 解压，把文件夹放到固定位置（比如「文稿」）。Chrome 直接从这个文件夹加载插件，之后不要删除或移动它。
