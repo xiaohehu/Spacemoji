@@ -252,3 +252,23 @@ test("addPin/movePin clamp an out-of-range index", async () => {
   assert.deepEqual((await api.getChildren(sp)).map((n) => n.title), ["A", "B", "C"]);
   assert.ok(b.id);
 });
+
+import { moveSpace } from "../src/lib/bookmarks.js";
+
+test("moveSpace reorders Space folders and leaves favorites first", async () => {
+  const api = makeBookmarks();
+  const root = await ensureRoot(api);
+  await api.create({ parentId: root, title: "Gmail", url: "https://mail.google.com/" });
+  const s = [];
+  for (const t of ["A", "B", "C"]) s.push(await createSpace(api, root, t));
+  const order = async () => (await listSpaces(api, root)).map((x) => x.title);
+  await moveSpace(api, root, s[0].id, 3); // A to the end
+  assert.deepEqual(await order(), ["B", "C", "A"]);
+  await moveSpace(api, root, s[0].id, 0); // back to the front
+  assert.deepEqual(await order(), ["A", "B", "C"]);
+  await moveSpace(api, root, s[2].id, 1); // C before B
+  assert.deepEqual(await order(), ["A", "C", "B"]);
+  await moveSpace(api, root, s[1].id, 2); // B onto its own spot: no-op
+  assert.deepEqual(await order(), ["A", "C", "B"]);
+  assert.equal((await api.getChildren(root))[0].title, "Gmail");
+});

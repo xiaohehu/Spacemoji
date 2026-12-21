@@ -242,5 +242,44 @@
   },
   "color_orange": {
     "message": "Orange"
+  },
+  "chooseSpace": {
+    "message": "Wähle unten einen Space"
+  },
+  "importGroups": {
+    "message": "Tabgruppen importieren"
+  },
+  "importGroupsHint": {
+    "message": "Mach aus vorhandenen Tabgruppen Spaces. Jede Gruppe behält ihre Tabs und ihre Farbe. Bearbeite den Namen, um das Emoji zu ändern."
+  },
+  "importGroupsPins": {
+    "message": "Tabs jeder Gruppe als Pins speichern"
+  },
+  "importGroupsGo": {
+    "message": "$COUNT$ importieren",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "importGroupsDone": {
+    "message": "$COUNT$ Space(s) importiert.",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "importGroupsTabs": {
+    "message": "$COUNT$ Tab(s)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "nameTaken": {
+    "message": "Dieser Name wird bereits verwendet"
   }
 }

@@ -242,5 +242,44 @@
   },
   "color_orange": {
     "message": "オレンジ"
+  },
+  "chooseSpace": {
+    "message": "下から Space を選んでください"
+  },
+  "importGroups": {
+    "message": "タブグループを取り込む"
+  },
+  "importGroupsHint": {
+    "message": "既存のタブグループを Space にします。各グループのタブと色はそのままです。名前を編集すると絵文字を変えられます。"
+  },
+  "importGroupsPins": {
+    "message": "各グループのタブをピン留めとして保存"
+  },
+  "importGroupsGo": {
+    "message": "$COUNT$ 件を取り込む",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "importGroupsDone": {
+    "message": "$COUNT$ 件の Space を取り込みました。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "importGroupsTabs": {
+    "message": "タブ $COUNT$ 件",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "nameTaken": {
+    "message": "この名前は使用済みです"
   }
 }

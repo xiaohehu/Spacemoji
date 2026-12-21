@@ -3,6 +3,7 @@ import { getRouteRules, setRouteRules, getAutoRoute, setAutoRoute,
   getFocusSpaces, setFocus, getFocusAllow, setFocusAllow, addFocusAllow } from "../lib/state.js";
 import { hostOf, normalizeDomain, spaceDomains, conflicts } from "../lib/route.js";
 import { importableTree } from "../lib/bookmarkTree.js";
+import { listImportableGroups, importGroups } from "../lib/groupImport.js";
 
 const bm = chrome.bookmarks;
 const $ = (id) => document.getElementById(id);
@@ -28,6 +29,73 @@ function el(tag, props = {}, ...kids) {
 }
 
 const spaceLabel = (s) => `${s.emoji ? s.emoji + " " : ""}${s.name || msg("untitled")}`;
+
+// ---- 0. Import tab groups ----
+const genv = { tabsApi: { tabs: chrome.tabs, tabGroups: chrome.tabGroups }, bookmarks: bm, storage: chrome.storage };
+const groupEdits = {}; // group id -> { title, on }: survives re-renders
+let groupList = [];
+let importingGroups = false;
+let groupsStatus = "";
+
+async function renderGroups() {
+  groupList = await listImportableGroups(genv);
+  for (const id of Object.keys(groupEdits)) if (!groupList.some((g) => String(g.id) === id)) delete groupEdits[id];
+  $("groups").hidden = !groupList.length && !groupsStatus;
+  $("groups-status").textContent = groupsStatus;
+  const focused = document.activeElement?.dataset?.group;
+  $("group-list").replaceChildren(...groupList.map((g) => {
+    const edit = (groupEdits[g.id] ??= { title: g.suggested, on: true });
+    const dot = el("span", { class: "dot" });
+    dot.dataset.color = g.color;
+    const input = el("input", { type: "text", value: edit.title, oninput: (e) => { edit.title = e.target.value; updateGroupsButton(); } });
+    input.dataset.group = g.id;
+    return el("div", { class: "group-row" },
+      el("input", { type: "checkbox", checked: edit.on, onchange: (e) => { edit.on = e.target.checked; updateGroupsButton(); } }),
+      dot, input,
+      el("span", { class: "note", textContent: msg("importGroupsTabs", String(g.tabCount)) }),
+      el("span", { class: "why" }));
+  }));
+  if (focused) $("group-list").querySelector(`input[data-group="${CSS.escape(focused)}"]`)?.focus();
+  updateGroupsButton();
+}
+
+// Ticked rows whose title is empty, already a Space's, or used by another ticked row are flagged.
+function updateGroupsButton() {
+  const ticked = groupList.filter((g) => groupEdits[g.id]?.on);
+  const count = new Map();
+  for (const g of ticked) { const t = groupEdits[g.id].title.trim(); count.set(t, (count.get(t) ?? 0) + 1); }
+  const taken = new Set(spaces.map((s) => s.title));
+  let bad = 0;
+  for (const row of $("group-list").children) {
+    const g = groupList.find((x) => String(x.id) === row.querySelector("input[type=text]").dataset.group);
+    const t = groupEdits[g.id].title.trim();
+    const isBad = groupEdits[g.id].on && (!t || taken.has(t) || count.get(t) > 1);
+    if (isBad) bad++;
+    row.querySelector("input[type=text]").classList.toggle("bad", isBad);
+    row.querySelector(".why").textContent = isBad && t ? msg("nameTaken") : "";
+  }
+  $("groups-go").textContent = msg("importGroupsGo", String(ticked.length));
+  $("groups-go").disabled = importingGroups || !ticked.length || bad > 0;
+}
+
+$("groups-go").addEventListener("click", async () => {
+  if (importingGroups) return;
+  const items = groupList.filter((g) => groupEdits[g.id]?.on).map((g) => ({ groupId: g.id, title: groupEdits[g.id].title.trim() }));
+  if (!items.length) return;
+  importingGroups = true;
+  updateGroupsButton();
+  try {
+    const created = await importGroups(genv, items, { pins: $("group-pins").checked });
+    groupsStatus = msg("importGroupsDone", String(created.length));
+  } catch (err) {
+    groupsStatus = /^Title not available/.test(err?.message) ? msg("nameTaken") : msg("importFailed", "0");
+  } finally {
+    importingGroups = false;
+    const shown = groupsStatus;
+    setTimeout(() => { if (groupsStatus === shown) { groupsStatus = ""; scheduleRender(); } }, 4000);
+    scheduleRender();
+  }
+});
 
 // ---- 1. Shortcuts ----
 const commandLabel = (c) => {
@@ -247,6 +315,7 @@ async function render() {
     await load();
     $("auto-route").checked = await getAutoRoute(chrome.storage);
     renderSpaces();
+    await renderGroups();
     await renderTree();
   } finally {
     rendering = false;
@@ -259,5 +328,11 @@ chrome.storage.onChanged.addListener((changes, area) => {
   if (area === "local" && ("routeRules" in changes || "autoRoute" in changes || "focusSpaces" in changes || "focusAllow" in changes)) scheduleRender();
 });
 
+for (const ev of [chrome.tabGroups.onCreated, chrome.tabGroups.onUpdated, chrome.tabGroups.onRemoved, chrome.tabs.onRemoved]) ev.addListener(scheduleRender);
+chrome.tabs.onUpdated.addListener((_id, info) => { if ("groupId" in info) scheduleRender(); });
+
 renderShortcuts().catch(() => {});
-render();
+render().then(() => {
+  // Opened from the side panel's import button, or on first install with groups to import.
+  if (location.hash === "#groups" && !$("groups").hidden) $("groups").scrollIntoView();
+});

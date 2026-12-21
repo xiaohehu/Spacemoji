@@ -120,8 +120,17 @@ export async function recolorGroup(api, windowId, space, color) {
 
 // Move a tab into another Space's group, then re-show the current Space (its most recent tab, or a
 // New Tab if it emptied) so the view doesn't jump; the target group ends up collapsed.
+// If the target Space is only open in another window, the tab goes to that window's group.
 export async function moveTabToSpace(api, windowId, tabId, target, current, spaces) {
-  await groupInto(api, windowId, target, [tabId]);
+  const elsewhere = (await findGroup(api, windowId, target))
+    ? null
+    : (await api.tabGroups.query({ title: target.title })).find((g) => g.title === target.title && g.windowId !== windowId);
+  if (elsewhere) {
+    await api.tabs.move(tabId, { windowId: elsewhere.windowId, index: -1 });
+    await api.tabs.group({ tabIds: [tabId], groupId: elsewhere.id });
+  } else {
+    await groupInto(api, windowId, target, [tabId]);
+  }
   if (current) await switchTo(api, windowId, current, spaces);
 }
 

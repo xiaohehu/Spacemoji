@@ -242,5 +242,44 @@
   },
   "color_orange": {
     "message": "橙色"
+  },
+  "chooseSpace": {
+    "message": "在下方选择一个 Space"
+  },
+  "importGroups": {
+    "message": "导入标签组"
+  },
+  "importGroupsHint": {
+    "message": "把已有的标签组变成 Space。每个组保留原来的标签和颜色。修改名称可以更换 emoji。"
+  },
+  "importGroupsPins": {
+    "message": "把每个组里的网页存为固定网页"
+  },
+  "importGroupsGo": {
+    "message": "导入 $COUNT$ 个",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "importGroupsDone": {
+    "message": "已导入 $COUNT$ 个 Space。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "importGroupsTabs": {
+    "message": "$COUNT$ 个标签",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "nameTaken": {
+    "message": "这个名称已被使用"
   }
 }

@@ -1,16 +1,14 @@
 import { normalizeDomain } from "./route.js";
 
 const key = (windowId) => `currentSpace:${windowId}`;
-const LAST = "currentSpace:last";
 
-// Window ids are reassigned after a browser restart, so a global "last" key is the fallback.
+// Each window has its own current Space, or none (a new window starts with none).
 export async function getCurrentSpaceId(storage, windowId) {
-  const got = await storage.local.get([key(windowId), LAST]);
-  return got[key(windowId)] ?? got[LAST] ?? null;
+  return (await storage.local.get(key(windowId)))[key(windowId)] ?? null;
 }
 
 export async function setCurrentSpaceId(storage, windowId, id) {
-  await storage.local.set({ [key(windowId)]: id, [LAST]: id });
+  await storage.local.set({ [key(windowId)]: id ?? null });
 }
 
 // Per-Space color choice (one of Chrome's tab-group colors), keyed by bookmark folder id.

@@ -242,5 +242,44 @@
   },
   "color_orange": {
     "message": "橘色"
+  },
+  "chooseSpace": {
+    "message": "在下方選擇一個 Space"
+  },
+  "importGroups": {
+    "message": "匯入分頁群組"
+  },
+  "importGroupsHint": {
+    "message": "把現有的分頁群組變成 Space。每個群組保留原本的分頁和顏色。修改名稱可以更換 emoji。"
+  },
+  "importGroupsPins": {
+    "message": "把每個群組裡的網頁存為固定網頁"
+  },
+  "importGroupsGo": {
+    "message": "匯入 $COUNT$ 個",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "importGroupsDone": {
+    "message": "已匯入 $COUNT$ 個 Space。",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "importGroupsTabs": {
+    "message": "$COUNT$ 個分頁",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "nameTaken": {
+    "message": "這個名稱已被使用"
   }
 }

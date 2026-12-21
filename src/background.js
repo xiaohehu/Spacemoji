@@ -5,6 +5,7 @@ import { routeTab } from "./lib/router.js";
 import { checkFocus, blockPageUrl } from "./lib/focusGuard.js";
 import { unbindTab, unbindPin } from "./lib/pinTabs.js";
 import { syncGroupTitles } from "./lib/titleSync.js";
+import { activateSpace, currentAfterActivation } from "./lib/spaces.js";
 import { getCurrentSpaceId, setCurrentSpaceId, getSpaceColors, setSpaceColor, withColors, setFocusPass, getFocusBack, setFocusBack } from "./lib/state.js";
 
 const enablePanel = () =>
@@ -17,9 +18,12 @@ chrome.runtime.onInstalled.addListener((details) => {
 chrome.runtime.onStartup.addListener(enablePanel);
 enablePanel();
 
+// Tabs created a moment ago: activating one must not change the window's Space (adopting it decides).
+const fresh = new Set();
 chrome.tabs.onCreated.addListener((created) => {
+  fresh.add(created.id);
   // Give Chrome (and openPin/switchTo) time to group the tab themselves.
-  setTimeout(() => serial(created.windowId, () => adopt(created)).catch(() => {}), 300);
+  setTimeout(() => serial(created.windowId, () => adopt(created)).catch(() => {}).finally(() => fresh.delete(created.id)), 300);
 });
 
 // Run adopt/route work for one window strictly one at a time (adopt vs. route, redirect chains, and two
@@ -55,25 +59,32 @@ async function adopt(created) {
   await adoptTab({ tabs: chrome.tabs, tabGroups: chrome.tabGroups }, tab, space);
 }
 
-// Keep the current-Space pointer in sync when the user activates a tab in a Space's group.
+// A window's current Space follows the tab you're on: a Space's tab → that Space; an ungrouped tab or
+// one in your own group → none (so new tabs there stay out of Spaces); a favorite → unchanged.
 chrome.tabs.onActivated.addListener(({ tabId, windowId }) => {
-  syncCurrent(tabId, windowId).catch(() => {});
+  if (fresh.has(tabId)) return;
+  serial(windowId, () => syncCurrent(tabId)).catch(() => {});
 });
 
-async function syncCurrent(tabId, windowId) {
+async function syncCurrent(tabId) {
   const tab = await chrome.tabs.get(tabId);
-  if (tab.groupId === NO_GROUP) return;
-  const group = await chrome.tabGroups.get(tab.groupId);
-  const rootId = await ensureRoot(chrome.bookmarks);
-  const spaces = await listSpaces(chrome.bookmarks, rootId);
-  const space = spaces.find((s) => s.title === group.title);
-  if (space) await setCurrentSpaceId(chrome.storage, windowId ?? tab.windowId, space.id);
+  if (!tab.active || (await chrome.windows.get(tab.windowId)).type !== "normal") return;
+  const groupTitle = tab.groupId === NO_GROUP ? null : (await chrome.tabGroups.get(tab.groupId)).title;
+  const spaces = await listSpaces(chrome.bookmarks, await ensureRoot(chrome.bookmarks));
+  const id = currentAfterActivation(tab, groupTitle, spaces);
+  if (id !== undefined) await setCurrentSpaceId(chrome.storage, tab.windowId, id);
 }
+
+// Window ids change after a restart: derive each window's Space from its active tab.
+chrome.runtime.onStartup.addListener(async () => {
+  for (const tab of await chrome.tabs.query({ active: true })) serial(tab.windowId, () => syncCurrent(tab.id)).catch(() => {});
+});
 
 // Drop pin bindings when their tab or bookmark goes away.
 chrome.tabs.onRemoved.addListener((tabId, removeInfo) => {
   if (!removeInfo?.isWindowClosing) serial(removeInfo.windowId, () => refill(removeInfo.windowId)).catch(() => {});
   lastHost.delete(tabId);
+  fresh.delete(tabId);
   setFocusBack(chrome.storage, tabId, null).catch(() => {});
   setFocusPass(chrome.storage, tabId, null).catch(() => {});
   unbindTab(chrome.storage, tabId).catch(() => {});
@@ -147,8 +158,7 @@ async function switchToNth(n, windowId) {
   const spaces = await withColors(chrome.storage, await listSpaces(chrome.bookmarks, rootId));
   const space = spaces[n - 1];
   if (!space) return;
-  await setCurrentSpaceId(chrome.storage, windowId, space.id);
-  await switchTo({ tabs: chrome.tabs, tabGroups: chrome.tabGroups }, windowId, space, spaces);
+  await activateSpace({ tabsApi: { tabs: chrome.tabs, tabGroups: chrome.tabGroups, windows: chrome.windows }, storage: chrome.storage }, windowId, space, spaces);
 }
 
 // Auto-route a tab to the Space that owns its site whenever its URL changes.

@@ -242,5 +242,44 @@
   },
   "color_orange": {
     "message": "Naranja"
+  },
+  "chooseSpace": {
+    "message": "Elige un Space abajo"
+  },
+  "importGroups": {
+    "message": "Importar grupos de pestañas"
+  },
+  "importGroupsHint": {
+    "message": "Convierte tus grupos de pestañas en Spaces. Cada grupo conserva sus pestañas y su color. Edita el nombre para cambiar el emoji."
+  },
+  "importGroupsPins": {
+    "message": "Guardar las pestañas de cada grupo como fijadas"
+  },
+  "importGroupsGo": {
+    "message": "Importar $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "importGroupsDone": {
+    "message": "Se importaron $COUNT$ Space(s).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "importGroupsTabs": {
+    "message": "$COUNT$ pestaña(s)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "nameTaken": {
+    "message": "Este nombre ya está en uso"
   }
 }

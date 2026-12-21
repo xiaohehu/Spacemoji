@@ -140,3 +140,13 @@ test("active routed tab ends up active even if the target group has a newer tab"
   assert.equal((await fresh(s.env, sh.tabs[0].id)).active, false);
   assert.equal(await getCurrentSpaceId(s.storage, W), s.shop.id);
 });
+
+test("doesn't route into a Space that is open in another window", async () => {
+  const s = await setup();
+  const t = await s.tabsApi.tabs.create({ windowId: 2, url: "https://item.taobao.com/1", active: true });
+  const other = await s.tabsApi.tabs.create({ windowId: 1, url: "https://x.com/", active: false });
+  const gid = await s.tabsApi.tabs.group({ tabIds: [other.id], createProperties: { windowId: 1 } });
+  await s.tabsApi.tabGroups.update(gid, { title: s.shop.title });
+  assert.equal(await routeTab(s.env, await fresh(s.env, t.id)), null);
+  assert.equal((await fresh(s.env, t.id)).windowId, 2);
+});

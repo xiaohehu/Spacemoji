@@ -1,4 +1,4 @@
-import { ensureRoot, listSpaces, createSpace, renameSpace, deleteSpace, listPins, listPinTree, createPinFolder, moveNode, addPin, removePin, movePin, listFavorites, addFavorite, moveFavorite } from "../lib/bookmarks.js";
+import { ensureRoot, listSpaces, moveSpace, createSpace, renameSpace, deleteSpace, listPins, listPinTree, createPinFolder, moveNode, addPin, removePin, movePin, listFavorites, addFavorite, moveFavorite } from "../lib/bookmarks.js";
 import { switchTo, openPin, findGroup, renameGroup, recolorGroup, colorFor, GROUP_COLORS, moveTabToSpace, openFavorite, pinTab, unpinIntoSpace } from "../lib/groups.js";
 import { getCurrentSpaceId, setCurrentSpaceId, setSpaceColor, withColors, getFocusSpaces, setFocus } from "../lib/state.js";
 import { dropIndex } from "../lib/dnd.js";
@@ -14,9 +14,11 @@ import pickerDe from "../vendor/emoji-picker-element/i18n-de.js";
 import pickerEs from "../vendor/emoji-picker-element/i18n-es.js";
 import { getBindings, bind, unbindPin, reconcile, splitTabs, boundTabsIn } from "../lib/pinTabs.js";
 import { renderPinTree } from "./pinTree.js";
+import { activateSpace } from "../lib/spaces.js";
 
 const bm = chrome.bookmarks;
 const gapi = { tabs: chrome.tabs, tabGroups: chrome.tabGroups };
+const senv = { tabsApi: { ...gapi, windows: chrome.windows }, storage: chrome.storage };
 const $ = (id) => document.getElementById(id);
 const msg = (key, ...subs) => chrome.i18n.getMessage(key, subs) || key;
 const DEFAULT_SPACE = msg("defaultSpace");
@@ -40,16 +42,20 @@ function scheduleRender() {
   timer = setTimeout(render, 50);
 }
 
-// Returns {spaces, current}; current is null when no Space exists yet (user creates one via ＋).
+// Returns {spaces, current}; current is null when this window has no Space (a new window, or the
+// user is on a tab outside the Spaces) or none exists yet.
 async function loadState() {
   rootId = await ensureRoot(bm);
   const spaces = await withColors(chrome.storage, await listSpaces(bm, rootId));
   if (spaces.length === 0) return { spaces, current: null };
-  let id = await getCurrentSpaceId(chrome.storage, windowId);
-  let current = spaces.find((s) => s.id === id);
-  if (!current) {
-    current = spaces[0];
-    await setCurrentSpaceId(chrome.storage, windowId, current.id);
+  const id = await getCurrentSpaceId(chrome.storage, windowId);
+  let current = spaces.find((s) => s.id === id) ?? null;
+  if (!current && !id) {
+    // No pointer yet (e.g. window ids changed after a restart): use the active tab's Space, if any.
+    const [tab] = await chrome.tabs.query({ active: true, windowId });
+    const group = tab && tab.groupId !== -1 ? await chrome.tabGroups.get(tab.groupId).catch(() => null) : null;
+    current = (group && spaces.find((s) => s.title === group.title)) ?? null;
+    if (current) await setCurrentSpaceId(chrome.storage, windowId, current.id);
   }
   return { spaces, current };
 }
@@ -223,11 +229,13 @@ async function render() {
   rendering = true;
   try {
     const { spaces, current } = await loadState();
+    importable = (await chrome.tabGroups.query({})).filter((g) => !spaces.some((s) => s.title === g.title)).length;
     await renderFavs(current);
     focusMap = await getFocusSpaces(chrome.storage);
     if (!current) {
+      currentSpace = null;
       if (!editing) {
-        $("header").textContent = msg("emptyHeader");
+        $("header").textContent = msg(spaces.length ? "chooseSpace" : "emptyHeader");
         $("header").ondblclick = null;
       }
       delete document.body.dataset.color;
@@ -337,8 +345,9 @@ async function render() {
   }
 }
 
-// Bottom bar: one emoji per Space + ＋
+// Bottom bar: one emoji per Space + ＋ (+ an import button when there are tab groups that aren't Spaces)
 let focusMap = {};
+let importable = 0;
 function renderBar(spaces, current) {
     barSpaces = spaces;
     const bar = $("bar");
@@ -348,10 +357,11 @@ function renderBar(spaces, current) {
         b.textContent = s.emoji;
         const n = spaces.indexOf(s) + 1;
         b.title = n <= 9 ? `${s.title}  (${ALT}${n})` : s.title;
-        b.className = [s.id === current?.id ? "active" : "", focusMap[s.id] ? "focus" : ""].filter(Boolean).join(" ");
+        b.className = ["space", s.id === current?.id ? "active" : "", focusMap[s.id] ? "focus" : ""].filter(Boolean).join(" ");
+        b.draggable = true;
+        b.addEventListener("dragstart", (e) => e.dataTransfer.setData("application/x-space", s.id));
         b.addEventListener("click", async () => {
-          await setCurrentSpaceId(chrome.storage, windowId, s.id);
-          await switchTo(gapi, windowId, s, spaces);
+          await activateSpace(senv, windowId, s, spaces);
           scheduleRender();
         });
         b.addEventListener("contextmenu", (e) => {
@@ -367,6 +377,45 @@ function renderBar(spaces, current) {
     add.title = msg("newSpace");
     add.addEventListener("click", () => newSpace(add, spaces));
     bar.append(add);
+    if (importable) {
+      const imp = document.createElement("button");
+      imp.className = "import";
+      imp.textContent = "⤓";
+      imp.title = msg("importGroups");
+      imp.addEventListener("click", () => chrome.tabs.create({ windowId, url: chrome.runtime.getURL("src/options/index.html#groups") }));
+      bar.append(imp);
+    }
+    acceptSpaceReorder(bar);
+}
+
+// Drag an emoji along the bar to reorder Spaces (the bookmark folders move).
+function acceptSpaceReorder(bar) {
+  const isSpace = (e) => e.dataTransfer.types.includes("application/x-space");
+  bar.ondragover = (e) => {
+    if (!isSpace(e)) return;
+    e.preventDefault();
+    bar.classList.add("drop-target");
+  };
+  bar.ondragleave = (e) => {
+    if (!bar.contains(e.relatedTarget)) bar.classList.remove("drop-target");
+  };
+  bar.ondrop = async (e) => {
+    bar.classList.remove("drop-target");
+    const id = isSpace(e) && e.dataTransfer.getData("application/x-space");
+    if (!id) return;
+    e.preventDefault();
+    const rects = [...bar.querySelectorAll("button.space")].map((el) => {
+      const r = el.getBoundingClientRect();
+      return { top: r.left, height: r.width };
+    });
+    dropping = true;
+    try {
+      await moveSpace(bm, rootId, id, dropIndex(e.clientX, rects));
+    } finally {
+      dropping = false;
+      scheduleRender();
+    }
+  };
 }
 
 // Drop a tab or pin on another Space's emoji to move it there (a pin keeps its open tab bound and moves it too).
@@ -424,8 +473,7 @@ document.addEventListener("keydown", async (e) => {
   const s = barSpaces[Number(e.code.slice(5)) - 1];
   if (!s) return;
   e.preventDefault();
-  await setCurrentSpaceId(chrome.storage, windowId, s.id);
-  await switchTo(gapi, windowId, s, barSpaces);
+  await activateSpace(senv, windowId, s, barSpaces);
   scheduleRender();
 });
 
@@ -554,9 +602,7 @@ function newSpace(addBtn, spaces) {
     spaces,
     onSubmit: async (title) => {
       const space = await createSpace(bm, rootId, title);
-      const all = await listSpaces(bm, rootId);
-      await setCurrentSpaceId(chrome.storage, windowId, space.id);
-      await switchTo(gapi, windowId, space, all);
+      await activateSpace(senv, windowId, space, await listSpaces(bm, rootId));
     },
   });
   addBtn.replaceWith(input);
@@ -642,14 +688,8 @@ async function deleteSpaceNow(space) {
   const group = await findGroup(gapi, windowId, space);
   const tabIds = group ? (await chrome.tabs.query({ windowId, groupId: group.id })).map((t) => t.id) : [];
   await deleteSpace(bm, space.id);
-  if (wasCurrent) {
-    const remaining = await withColors(chrome.storage, await listSpaces(bm, rootId));
-    // Switch first so the active tab leaves the doomed group; with none left, show the empty state
-    if (remaining.length) {
-      await setCurrentSpaceId(chrome.storage, windowId, remaining[0].id);
-      await switchTo(gapi, windowId, remaining[0], remaining);
-    }
-  }
+  // The window is left without a Space; the user picks the next one.
+  if (wasCurrent) await setCurrentSpaceId(chrome.storage, windowId, null);
   // Delete the group like Chrome's "Delete group": close its tabs
   if (tabIds.length) {
     const others = await chrome.tabs.query({ windowId });
@@ -746,7 +786,7 @@ async function init() {
     chrome.bookmarks.onCreated, chrome.bookmarks.onRemoved, chrome.bookmarks.onChanged,
     chrome.bookmarks.onMoved, chrome.bookmarks.onChildrenReordered,
     chrome.tabs.onRemoved, chrome.tabs.onActivated, chrome.tabs.onCreated, chrome.tabs.onMoved,
-    chrome.tabGroups.onUpdated,
+    chrome.tabGroups.onUpdated, chrome.tabGroups.onCreated, chrome.tabGroups.onRemoved,
   ];
   for (const ev of events) ev.addListener(scheduleRender);
   chrome.tabs.onUpdated.addListener((_id, info) => {

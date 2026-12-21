@@ -4,6 +4,7 @@ import { getBindings } from "./pinTabs.js";
 import { getCurrentSpaceId, setCurrentSpaceId, withColors, getRouteRules, getAutoRoute } from "./state.js";
 import { routeFor } from "./route.js";
 import { findGroup, moveTabToSpace } from "./groups.js";
+import { findSpaceGroupAnywhere } from "./spaces.js";
 
 // `tab` is a fresh tabs.get result. Returns the Space id the tab was moved into, else null.
 export async function routeTab({ tabsApi, bookmarks, storage }, tab) {
@@ -21,6 +22,8 @@ export async function routeTab({ tabsApi, bookmarks, storage }, tab) {
 
   const group = await findGroup(tabsApi, tab.windowId, target);
   if (group && tab.groupId === group.id) return null;
+  // One Space lives in one window: don't pull a tab across windows.
+  if (!group && (await findSpaceGroupAnywhere(tabsApi, tab.windowId, target))) return null;
 
   if (tab.active) {
     await moveTabToSpace(tabsApi, tab.windowId, tab.id, target, target, spaces);

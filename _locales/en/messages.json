@@ -242,5 +242,44 @@
   },
   "color_orange": {
     "message": "Orange"
+  },
+  "chooseSpace": {
+    "message": "Pick a Space below"
+  },
+  "importGroups": {
+    "message": "Import tab groups"
+  },
+  "importGroupsHint": {
+    "message": "Turn tab groups you already have into Spaces. Each group keeps its tabs and color. Edit a name to change its emoji."
+  },
+  "importGroupsPins": {
+    "message": "Save each group’s tabs as pins"
+  },
+  "importGroupsGo": {
+    "message": "Import $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "importGroupsDone": {
+    "message": "Imported $COUNT$ Space(s).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "importGroupsTabs": {
+    "message": "$COUNT$ tab(s)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "nameTaken": {
+    "message": "This name is already used"
   }
 }

@@ -106,6 +106,8 @@ Rules:
 |---|---|
 | Switch Space | Click its emoji, or use a shortcut |
 | New Space | ＋ on the emoji bar |
+| Turn existing tab groups into Spaces | ⤓ on the emoji bar (shown when you have tab groups), or *Settings › Import tab groups* |
+| Reorder Spaces | Drag an emoji along the bar |
 | Rename a Space | Double-click the Space name at the top |
 | Color / focus mode / delete | Right-click the emoji |
 | Pin a tab | **＋ Pin current tab**, or drag a tab into Pins |
@@ -113,6 +115,8 @@ Rules:
 | Add a favorite | Drag a tab or pin into the favorites row at the top |
 | Move to another Space | Drag a pin, folder or tab onto that Space's emoji |
 | Settings | Right-click an emoji › *Settings* |
+
+**Windows**: a Space lives in one window at a time. A new window starts outside any Space, and picking a Space that's open in another window takes you there. New tabs join the Space of the tab you're on; on a tab outside the Spaces, they stay out too.
 
 **Shortcuts**: <kbd>Alt</kbd>+<kbd>S</kbd> toggles the side panel. <kbd>Alt</kbd>+<kbd>1</kbd>…<kbd>9</kbd> switches Space while the panel is focused; to switch from anywhere, assign global shortcuts at `chrome://extensions/shortcuts`.
 

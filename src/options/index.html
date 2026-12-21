@@ -10,6 +10,17 @@
   <main>
     <h1 data-i18n="optionsTitle">Spacemoji settings</h1>
 
+    <section id="groups" hidden>
+      <h2 data-i18n="importGroups">Import tab groups</h2>
+      <p class="note" data-i18n="importGroupsHint">Hint</p>
+      <div id="group-list"></div>
+      <label class="toggle"><input type="checkbox" id="group-pins" checked> <span data-i18n="importGroupsPins">Save each group's tabs as pins</span></label>
+      <div class="import-bar">
+        <button id="groups-go" class="btn primary">Import</button>
+        <span id="groups-status" class="note"></span>
+      </div>
+    </section>
+
     <section id="shortcuts">
       <h2 data-i18n="shortcutsHeading">Keyboard shortcuts</h2>
       <ul id="commands" class="commands"></ul>

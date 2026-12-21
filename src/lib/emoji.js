@@ -9,7 +9,8 @@ export function parseSpaceTitle(title) {
   return { emoji: DEFAULT_EMOJI, name: t };
 }
 
-const leading = (t) => {
+// The emoji a title starts with, or "".
+export const leading = (t) => {
   const first = seg.segment(t)[Symbol.iterator]().next().value?.segment ?? "";
   return first && /\p{Extended_Pictographic}/u.test(first) ? first : "";
 };

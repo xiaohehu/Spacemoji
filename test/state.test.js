@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { makeStorage } from "./fakes.js";
 import { getCurrentSpaceId, setCurrentSpaceId, getSpaceColors, setSpaceColor, withColors, getRouteRules, setRouteRules, getAutoRoute, setAutoRoute, getFocusSpaces, setFocus, getFocusAllow, setFocusAllow, addFocusAllow, getFocusPass, setFocusPass } from "../src/lib/state.js";
 
-test("per-window pointer wins over global last", async () => {
+test("pointers are per window", async () => {
   const s = makeStorage();
   await setCurrentSpaceId(s, 1, "a");
   await setCurrentSpaceId(s, 2, "b");
@@ -11,10 +11,17 @@ test("per-window pointer wins over global last", async () => {
   assert.equal(await getCurrentSpaceId(s, 2), "b");
 });
 
-test("falls back to last when window key missing (after restart)", async () => {
+test("a window without its own pointer has no Space (no global fallback)", async () => {
   const s = makeStorage();
   await setCurrentSpaceId(s, 1, "a");
-  assert.equal(await getCurrentSpaceId(s, 99), "a");
+  assert.equal(await getCurrentSpaceId(s, 99), null);
+});
+
+test("setting null clears a window's Space", async () => {
+  const s = makeStorage();
+  await setCurrentSpaceId(s, 1, "a");
+  await setCurrentSpaceId(s, 1, null);
+  assert.equal(await getCurrentSpaceId(s, 1), null);
 });
 
 test("null when nothing stored", async () => {

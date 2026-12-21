@@ -146,6 +146,17 @@ export function makeTabsApi({ windowId = 1 } = {}) {
       }
       pruneGroups();
     },
+    // Moving a tab to another window takes it out of its group, as Chrome does.
+    async move(id, { windowId: w, index } = {}) {
+      const t = needTab(id);
+      if (w !== undefined && w !== t.windowId) {
+        t.windowId = w;
+        t.groupId = -1;
+        pruneGroups();
+      }
+      if (index !== undefined) t.index = index;
+      return copy(t);
+    },
     async group({ tabIds, groupId, createProperties } = {}) {
       const ids = Array.isArray(tabIds) ? tabIds : [tabIds];
       ids.forEach(needTab);
@@ -180,7 +191,18 @@ export function makeTabsApi({ windowId = 1 } = {}) {
       return copy(g);
     },
   };
-  return { tabs: tabsApi, tabGroups: tabGroupsApi };
+  const focused = [];
+  const windowsApi = {
+    async get(id) {
+      return { id, type: "normal", focused: focused.at(-1) === id };
+    },
+    async update(id, props = {}) {
+      if (props.focused) focused.push(id);
+      return { id, focused: focused.at(-1) === id };
+    },
+    focusedLog: focused,
+  };
+  return { tabs: tabsApi, tabGroups: tabGroupsApi, windows: windowsApi };
 }
 
 function makeArea() {

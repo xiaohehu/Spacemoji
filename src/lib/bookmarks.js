@@ -19,6 +19,14 @@ export async function listSpaces(api, rootId) {
   return kids.filter((n) => n.url === undefined).map((n, i) => toSpace(n, i));
 }
 
+// Move a Space folder so it sits before the Space now at `position` (spaces.length = last).
+// Favorites (URLs directly under the root) keep their place at the top.
+export async function moveSpace(api, rootId, spaceId, position) {
+  const folders = (await api.getChildren(rootId)).filter((n) => n.url === undefined);
+  const index = position < folders.length ? folders[position].index : folders.at(-1).index + 1;
+  await api.move(spaceId, { parentId: rootId, index });
+}
+
 export async function createSpace(api, rootId, title) {
   const node = await api.create({ parentId: rootId, title });
   const spaces = await listSpaces(api, rootId);

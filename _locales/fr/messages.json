@@ -242,5 +242,44 @@
   },
   "color_orange": {
     "message": "Orange"
+  },
+  "chooseSpace": {
+    "message": "Choisissez un Space ci-dessous"
+  },
+  "importGroups": {
+    "message": "Importer des groupes d’onglets"
+  },
+  "importGroupsHint": {
+    "message": "Transformez vos groupes d’onglets existants en Spaces. Chaque groupe garde ses onglets et sa couleur. Modifiez un nom pour changer son emoji."
+  },
+  "importGroupsPins": {
+    "message": "Enregistrer les onglets de chaque groupe comme épingles"
+  },
+  "importGroupsGo": {
+    "message": "Importer $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "importGroupsDone": {
+    "message": "$COUNT$ Space(s) importé(s).",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "importGroupsTabs": {
+    "message": "$COUNT$ onglet(s)",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "nameTaken": {
+    "message": "Ce nom est déjà utilisé"
   }
 }
