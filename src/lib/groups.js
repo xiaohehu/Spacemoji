@@ -133,11 +133,3 @@ export async function moveTabToSpace(api, windowId, tabId, target, current, spac
   }
   if (current) await switchTo(api, windowId, current, spaces);
 }
-
-// After the current Space's last tab closes (its group is gone), show the Space again with a blank tab
-// instead of leaving Chrome on some other Space's tab. Returns true if it reopened.
-export async function refillSpace(api, windowId, space, spaces) {
-  if (await findGroup(api, windowId, space)) return false;
-  await switchTo(api, windowId, space, spaces);
-  return true;
-}

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { makeTabsApi, makeStorage, makeBookmarks } from "./fakes.js";
-import { GROUP_COLORS, findGroup, switchTo, openPin, adoptTab, renameGroup, moveTabToSpace, openFavorite, pinTab, unpinIntoSpace, refillSpace } from "../src/lib/groups.js";
+import { GROUP_COLORS, findGroup, switchTo, openPin, adoptTab, renameGroup, moveTabToSpace, openFavorite, pinTab, unpinIntoSpace } from "../src/lib/groups.js";
 import { ensureRoot, createSpace, addPin, movePin, listFavorites } from "../src/lib/bookmarks.js";
 import { bind, getBindings } from "../src/lib/pinTabs.js";
 import { getCurrentSpaceId, setCurrentSpaceId } from "../src/lib/state.js";
@@ -265,26 +265,4 @@ test("pinToFavorite pins bound tab", async () => {
   assert.equal(t.pinned, true);
   assert.equal(t.groupId, -1);
   assert.deepEqual(await getBindings(storage), { [tabId]: p1.id });
-});
-
-test("refillSpace reopens a blank tab when the current Space's last tab closed", async () => {
-  const api = makeTabsApi();
-  const spaces = [code, fun];
-  await switchTo(api, W, fun, spaces); // creates 🎮 group with a New Tab
-  await switchTo(api, W, code, spaces); // 💻 group, 🎮 collapsed
-  const [only] = await api.tabs.query({ windowId: W, groupId: (await findGroup(api, W, code)).id });
-  await api.tabs.remove(only.id); // Chrome jumps to (and expands) the 🎮 tab
-  assert.equal(await refillSpace(api, W, code, spaces), true);
-  const g = await findGroup(api, W, code);
-  const [active] = await api.tabs.query({ windowId: W, active: true });
-  assert.equal(active.groupId, g.id);
-  assert.equal((await findGroup(api, W, fun)).collapsed, true);
-});
-
-test("refillSpace does nothing while the Space still has tabs", async () => {
-  const api = makeTabsApi();
-  await switchTo(api, W, code, [code]);
-  const before = (await api.tabs.query({})).length;
-  assert.equal(await refillSpace(api, W, code, [code]), false);
-  assert.equal((await api.tabs.query({})).length, before);
 });

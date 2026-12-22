@@ -28,7 +28,6 @@ Spacemoji brings Arc / Dia-style **Spaces** to Chrome. Click an emoji in the sid
 - **Favorites**: Arc-style favorites that are available in every Space (e.g. Gmail, Calendar). They open as Chrome pinned tabs.
 - **Focus mode (per Space)**: only the Space's own sites are allowed. Opening anything else shows a block page with three choices: *Go back*, *Open just this once*, or *Add to allowlist*.
 - **URL auto-routing (optional, off by default)**: opening a site saved in another Space moves the tab there.
-- **No accidental "Delete group" dialogs**: closing the last tab of a Space keeps you in that Space with a fresh blank tab.
 - **8 languages**: English, 简体中文, 繁體中文, 日本語, 한국어, Français, Deutsch, Español, including localized emoji search.
 
 ## Install
@@ -143,7 +142,7 @@ Permissions: `bookmarks` (Spaces and pins), `tabs` and `tabGroups` (switching Sp
 ## Known limitations
 
 - Extensions can't hide Chrome's tab strip, so tab groups are still visible at the top.
-- Chrome may still show its own "Delete group?" dialog in some cases. Tick *Don't ask again* once to silence it.
+- Closing a Space's last tab makes Chrome ask "Delete group?". Either answer is fine: the Space (its bookmarks) stays, and picking it again opens a new group. Tick *Don't ask again* to skip the dialog.
 
 ## Development
 

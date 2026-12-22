@@ -1,5 +1,5 @@
 import { ensureRoot, listSpaces, tidyFavorites, pinIdsInTree } from "./lib/bookmarks.js";
-import { adoptTab, switchTo, refillSpace, NO_GROUP } from "./lib/groups.js";
+import { adoptTab, NO_GROUP } from "./lib/groups.js";
 import { hostChanged } from "./lib/route.js";
 import { routeTab } from "./lib/router.js";
 import { checkFocus, blockPageUrl } from "./lib/focusGuard.js";
@@ -82,23 +82,12 @@ chrome.runtime.onStartup.addListener(async () => {
 
 // Drop pin bindings when their tab or bookmark goes away.
 chrome.tabs.onRemoved.addListener((tabId, removeInfo) => {
-  if (!removeInfo?.isWindowClosing) serial(removeInfo.windowId, () => refill(removeInfo.windowId)).catch(() => {});
   lastHost.delete(tabId);
   fresh.delete(tabId);
   setFocusBack(chrome.storage, tabId, null).catch(() => {});
   setFocusPass(chrome.storage, tabId, null).catch(() => {});
   unbindTab(chrome.storage, tabId).catch(() => {});
 });
-// Closing the current Space's last tab (e.g. ⌘W) keeps you in that Space on a blank tab.
-async function refill(windowId) {
-  if ((await chrome.windows.get(windowId)).type !== "normal") return;
-  const currentId = await getCurrentSpaceId(chrome.storage, windowId);
-  if (!currentId) return;
-  const spaces = await withColors(chrome.storage, await listSpaces(chrome.bookmarks, await ensureRoot(chrome.bookmarks)));
-  const space = spaces.find((s) => s.id === currentId);
-  if (space) await refillSpace({ tabs: chrome.tabs, tabGroups: chrome.tabGroups }, windowId, space, spaces);
-}
-
 // Keep favorites above the Space folders, so they're at the top on every device.
 async function tidy() {
   await tidyFavorites(chrome.bookmarks, await ensureRoot(chrome.bookmarks));
