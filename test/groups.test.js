@@ -117,6 +117,15 @@ test("adoptTab groups loose tab", async () => {
   assert.equal(g.color, GROUP_COLORS[0]);
 });
 
+test("adoptTab leaves a new tab loose when the Space's group is collapsed (the Space was put away)", async () => {
+  const api = makeTabsApi({ windowId: W });
+  const c = await mkGroup(api, code.title, ["https://a.com/"], { collapsed: true });
+  const t = await api.tabs.create({ windowId: W, url: "chrome://newtab/" });
+  assert.equal(await adoptTab(api, t, code), "collapsed");
+  assert.equal((await api.tabs.get(t.id)).groupId, -1);
+  assert.equal((await api.tabGroups.get(c.gid)).collapsed, true);
+});
+
 test("renameGroup renames", async () => {
   const api = makeTabsApi({ windowId: W });
   const c = await mkGroup(api, code.title, ["https://a.com/"]);

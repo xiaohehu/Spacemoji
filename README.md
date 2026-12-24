@@ -115,7 +115,7 @@ Rules:
 | Move to another Space | Drag a pin, folder or tab onto that Space's emoji |
 | Settings | Right-click an emoji › *Settings* |
 
-**Windows**: a Space lives in one window at a time. A new window starts outside any Space, and picking a Space that's open in another window takes you there. New tabs join the Space of the tab you're on; on a tab outside the Spaces, they stay out too.
+**Windows**: a Space lives in one window at a time. A new window starts outside any Space, and picking a Space that's open in another window takes you there. New tabs join the Space of the tab you're on; on a tab outside the Spaces, they stay out too. Collapsing a Space's group in the tab bar puts the Space away: new tabs stay out of it until you pick it again.
 
 **Shortcuts**: <kbd>Alt</kbd>+<kbd>S</kbd> toggles the side panel. <kbd>Alt</kbd>+<kbd>1</kbd>…<kbd>9</kbd> switches Space while the panel is focused; to switch from anywhere, assign global shortcuts at `chrome://extensions/shortcuts`.
 

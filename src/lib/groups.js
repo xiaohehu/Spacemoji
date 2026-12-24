@@ -95,6 +95,8 @@ export async function unpinIntoSpace(api, tabId, space) {
   await groupInto(api, tab.windowId, space, [tabId]);
 }
 
+// Put a new loose tab into the window's current Space. If that Space's group is collapsed, the user
+// put it away: leave the tab loose and return "collapsed" so the caller can clear the current Space.
 export async function adoptTab(api, tab, space) {
   if (tab.pinned || tab.groupId !== NO_GROUP) return;
   // Re-read: something else (e.g. the router) may have grouped it since the caller looked.
@@ -105,6 +107,7 @@ export async function adoptTab(api, tab, space) {
     return;
   }
   if (fresh.pinned || fresh.groupId !== NO_GROUP) return;
+  if ((await findGroup(api, fresh.windowId, space))?.collapsed) return "collapsed";
   await groupInto(api, fresh.windowId, space, [fresh.id]);
 }
 

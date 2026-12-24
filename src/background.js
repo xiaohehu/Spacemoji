@@ -56,7 +56,9 @@ async function adopt(created) {
   const spaces = await withColors(chrome.storage, await listSpaces(chrome.bookmarks, rootId));
   const space = spaces.find((s) => s.id === currentId);
   if (!space) return;
-  await adoptTab({ tabs: chrome.tabs, tabGroups: chrome.tabGroups }, tab, space);
+  if ((await adoptTab({ tabs: chrome.tabs, tabGroups: chrome.tabGroups }, tab, space)) === "collapsed") {
+    await setCurrentSpaceId(chrome.storage, tab.windowId, null);
+  }
 }
 
 // A window's current Space follows the tab you're on: a Space's tab → that Space; an ungrouped tab or

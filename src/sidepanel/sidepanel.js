@@ -793,7 +793,7 @@ async function init() {
     if (info.status === "complete" || "title" in info || "pinned" in info || "favIconUrl" in info || "url" in info || "groupId" in info) scheduleRender();
   });
   chrome.storage.onChanged.addListener((changes, area) => {
-    if (area === "local" && "focusSpaces" in changes) scheduleRender();
+    if (area === "local" && ("focusSpaces" in changes || `currentSpace:${windowId}` in changes)) scheduleRender();
   });
   render();
 }
